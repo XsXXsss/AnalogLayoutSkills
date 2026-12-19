@@ -1,6 +1,6 @@
 # 版图面积优化与利用率
 
-[中文目录](../../README.zh-CN.md) · [English](../../layout-compaction/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/compaction.md)
 
 版图宽度由最左侧和最右侧的实际图形决定。要从右侧缩小宽度，所有延伸到原右边界的图形都需向内收回。若底排器件或电源带仍在原位置，仅将上方模块左移不会缩小整体宽度。
 

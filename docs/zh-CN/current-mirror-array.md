@@ -1,6 +1,6 @@
 # 多输出电流镜阵列
 
-[中文目录](../../README.zh-CN.md) · [器件匹配与共心布局](device-matching.md) · [English](../../device-matching/references/current-mirror-array.md)
+[中文目录](../../README.zh-CN.md) · [器件匹配与共心布局](device-matching.md) · [English](../../analog-layout/references/topics/current-mirror-array.md)
 
 先确定每个输出实际用了哪些单位管，再安排支路的位置。全阵列总宽正确，仍可能有两个输出接反或漏接一组并联管。
 

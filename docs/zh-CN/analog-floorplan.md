@@ -1,6 +1,6 @@
 # 模拟版图布局与器件间距
 
-[中文目录](../../README.zh-CN.md) · [English](../../analog-floorplan/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/floorplan.md)
 
 器件间距既要满足制造规则，也要留出端子的接线空间。两排 MOS 面对面放置时，应同时安排栅接触、源漏过孔和衬底接触条。若两路输入无法分别接出，应调整行距或器件朝向。
 

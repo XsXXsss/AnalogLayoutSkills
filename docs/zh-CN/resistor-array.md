@@ -1,6 +1,6 @@
 # 电阻阵列与抽头
 
-[中文目录](../../README.zh-CN.md) · [器件匹配与共心布局](device-matching.md) · [English](../../device-matching/references/resistor-array.md)
+[中文目录](../../README.zh-CN.md) · [器件匹配与共心布局](device-matching.md) · [English](../../analog-layout/references/topics/resistor-array.md)
 
 排布图决定各段电阻处在什么环境中，网表决定各段的连接顺序。两者分别核对。阵列共心并不能证明抽头接对。
 

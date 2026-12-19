@@ -1,6 +1,6 @@
 # 差分对布线
 
-[中文目录](../../README.zh-CN.md) · [模拟信号与电源布线](analog-routing.md) · [English](../../analog-routing/references/differential-pair-routing.md)
+[中文目录](../../README.zh-CN.md) · [模拟信号与电源布线](analog-routing.md) · [English](../../analog-layout/references/topics/differential-pair-routing.md)
 
 先从原理图确认两路输入、两侧漏极的实际去向和公共尾节点。布线时给两路输入同时留位置。单端镜像负载的参考端和输出端功能不同，不强求两条漏线等长。
 

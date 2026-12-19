@@ -1,6 +1,6 @@
 # 模拟版图质量审查
 
-[中文目录](../../README.zh-CN.md) · [English](../../layout-review/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/review.md)
 
 物理连通性检查包括两项：同一网络的端点应全部连通，不同网络之间应保持隔离。例如，差分输入分别接到对应栅极后，还需确认两路栅极之间没有意外的金属或过孔连接。
 

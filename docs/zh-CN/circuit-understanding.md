@@ -1,6 +1,6 @@
 # 电路分析与版图约束
 
-[中文目录](../../README.zh-CN.md) · [English](../../circuit-understanding/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/circuit-understanding.md)
 
 沿各工作状态下的电流路径划分功能组，标出需要相邻放置的器件、应缩短的连线，以及位置和朝向可以调整的器件。
 

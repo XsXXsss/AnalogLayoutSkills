@@ -1,6 +1,6 @@
 # 电源与回流
 
-[中文目录](../../README.zh-CN.md) · [模拟信号与电源布线](analog-routing.md) · [English](../../analog-routing/references/analog-power-routing.md)
+[中文目录](../../README.zh-CN.md) · [模拟信号与电源布线](analog-routing.md) · [English](../../analog-layout/references/topics/analog-power-routing.md)
 
 按电源域分别列出供电端、工作电流、回流端和各行实际接点。供电线和地线各自统计。被拆成几段但已连续的同行金属算一行；坐标相同、中间断开的线段不能合并计数。
 

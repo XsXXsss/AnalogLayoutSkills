@@ -1,6 +1,6 @@
 # 双极管阵列与集电极接触
 
-[中文目录](../../README.zh-CN.md) · [模拟版图布局与器件间距](analog-floorplan.md) · [English](../../analog-floorplan/references/bjt-array.md)
+[中文目录](../../README.zh-CN.md) · [模拟版图布局与器件间距](analog-floorplan.md) · [English](../../analog-layout/references/topics/bjt-array.md)
 
 先按原理图列出每组的发射极有效面积、工作电流、基极和集电极网络。把各端子与器件自带的接触环、井和衬底接触逐一对应。不要按环的颜色或器件类型推断电位。
 

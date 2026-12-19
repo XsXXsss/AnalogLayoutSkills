@@ -1,6 +1,6 @@
 # 保护环与衬底连接
 
-[中文目录](../../README.zh-CN.md) · [English](../../guard-ring/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/guard-ring.md)
 
 保护环的几何闭合和偏置连通需分别检查。金属闭合时，下方仍可能缺少接触孔。即使环内各层完整，也需确认从接触区到目标电源引脚存在连续的导电路径。
 

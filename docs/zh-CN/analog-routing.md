@@ -1,6 +1,6 @@
 # 模拟信号与电源布线
 
-[中文目录](../../README.zh-CN.md) · [English](../../analog-routing/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/routing.md)
 
 优先复用已有的同网走线。例如，同一排器件的漏极已由横线相连，且输出引脚位于附近时，直接从该横线引出。遇到障碍、间距不足或无法满足电流和匹配要求时，再考虑换层。
 

@@ -1,6 +1,6 @@
 # 多端汇线
 
-[中文目录](../../README.zh-CN.md) · [模拟信号与电源布线](analog-routing.md) · [English](../../analog-routing/references/multi-terminal-routing.md)
+[中文目录](../../README.zh-CN.md) · [模拟信号与电源布线](analog-routing.md) · [English](../../analog-layout/references/topics/multi-terminal-routing.md)
 
 同一颗原理图器件的并联单元分布在多行时，逐对连接往往重复经过中间行。先按器件和端子分组，再比较整组走线。
 

@@ -1,6 +1,6 @@
 # 电容极板接出
 
-[中文目录](../../README.zh-CN.md) · [过孔选型与阵列排布](via-design.md) · [English](../../via-design/references/capacitor-access.md)
+[中文目录](../../README.zh-CN.md) · [过孔选型与阵列排布](via-design.md) · [English](../../analog-layout/references/topics/capacitor-access.md)
 
 分别列出两极的端子名、外部网络、可接线的金属层和允许放孔的区域。按器件实际朝向变换端子、极板和内部孔的位置。屏蔽端、衬底端另列，不凭端子名推断它们与底板同网。
 

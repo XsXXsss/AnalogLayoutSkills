@@ -1,6 +1,6 @@
 # 模块引脚与上层接线
 
-[中文目录](../../README.zh-CN.md) · [模拟版图质量审查](layout-review.md) · [English](../../layout-review/references/module-pin-access.md)
+[中文目录](../../README.zh-CN.md) · [模拟版图质量审查](layout-review.md) · [English](../../analog-layout/references/topics/module-pin-access.md)
 
 按实例路径找到子单元的正式端子及其引脚，核对父层连接的网络。相同单元放置多次时，分别处理各实例的旋转、镜像、平移和阵列偏移，不能只检查第一个实例。
 

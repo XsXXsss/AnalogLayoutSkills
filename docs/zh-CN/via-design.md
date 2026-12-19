@@ -1,6 +1,6 @@
 # 过孔选型与阵列排布
 
-[中文目录](../../README.zh-CN.md) · [English](../../via-design/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/via-design.md)
 
 优先使用版图工具默认的自动打孔功能（Auto Via），采用当前工艺包（PDK）和项目选定的规则。设计者确定网络、起止层、允许打孔的区域以及电流、冗余和匹配要求。孔型、孔径、孔距、行列数和金属包围交给工具生成，不预设固定阵列，不手画切孔。
 

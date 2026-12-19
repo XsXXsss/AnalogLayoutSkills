@@ -2,31 +2,33 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Eight Codex skills for analog IC layout. Each skill is a standalone English Markdown guide. The [Chinese manual](README.zh-CN.md) is for readers and is not part of the installation.
-
-Use the active design rules for layer choices, dimensions and via generation. Example measurements are not process limits.
-
-| Skill | What it does |
-| --- | --- |
-| [circuit-understanding](circuit-understanding/SKILL.md) | Read a schematic or netlist, check device dimensions and identify critical nets. |
-| [analog-floorplan](analog-floorplan/SKILL.md) | Plan placement, spacing, routing channels and [BJT arrays](analog-floorplan/references/bjt-array.md). |
-| [device-matching](device-matching/SKILL.md) | Check matching in differential pairs, [current mirrors](device-matching/references/current-mirror-array.md) and [resistor arrays](device-matching/references/resistor-array.md). |
-| [guard-ring](guard-ring/SKILL.md) | Plan guard rings, shared wells and substrate contacts. |
-| [analog-routing](analog-routing/SKILL.md) | Route [differential pairs](analog-routing/references/differential-pair-routing.md), [multi-terminal nets](analog-routing/references/multi-terminal-routing.md), shields and [power and return paths](analog-routing/references/analog-power-routing.md). |
-| [via-design](via-design/SKILL.md) | Use automatic via placement, check enclosures and review [capacitor plate access](via-design/references/capacitor-access.md). |
-| [layout-compaction](layout-compaction/SKILL.md) | Identify what sets the layout boundary and compare area and utilization. |
-| [layout-review](layout-review/SKILL.md) | Review opens, shorts, spacing, matching and [module pin access](layout-review/references/module-pin-access.md). |
+One Codex skill for analog IC layout: [`$analog-layout`](analog-layout/SKILL.md). Its English entry point selects from eight design guides and eight specialist topics as needed. The [Chinese manual](README.zh-CN.md) is for readers and is not installed.
 
 ## Install in Codex
 
 Paste this into Codex:
 
 ```text
-$skill-installer Install the eight skill folders listed in the README at https://github.com/XsXXsss/AnalogLayoutSkills. Skip docs/ and any skills already installed.
+$skill-installer Install the analog-layout folder from https://github.com/XsXXsss/AnalogLayoutSkills
 ```
 
-For a manual install or update, copy the complete skill folders, including any `references/` subfolders.
+For manual installation, copy the entire `analog-layout/` folder, including `references/topics/`. If upgrading from the eight standalone skills, keep a backup of any local edits and move the old skill folders outside the skills directory. Use `$analog-layout` for all tasks.
 
-Try it: `$device-matching Check whether this differential pair shares a common centroid.`
+Try it: `$analog-layout Check the centroid and edge conditions of this differential pair.`
+
+## Design guides
+
+| Guide | When to use it |
+| --- | --- |
+| [Circuit analysis](analog-layout/references/circuit-understanding.md) | Read a schematic or netlist, check device dimensions and identify critical nets. |
+| [Floorplanning](analog-layout/references/floorplan.md) | Plan placement, spacing, routing channels and [BJT arrays](analog-layout/references/topics/bjt-array.md). |
+| [Device matching](analog-layout/references/device-matching.md) | Check matching in differential pairs, [current mirrors](analog-layout/references/topics/current-mirror-array.md) and [resistor arrays](analog-layout/references/topics/resistor-array.md). |
+| [Guard rings](analog-layout/references/guard-ring.md) | Plan guard rings, shared wells and substrate contacts. |
+| [Routing](analog-layout/references/routing.md) | Route [differential pairs](analog-layout/references/topics/differential-pair-routing.md), [multi-terminal nets](analog-layout/references/topics/multi-terminal-routing.md), shields and [power and return paths](analog-layout/references/topics/analog-power-routing.md). |
+| [Via design](analog-layout/references/via-design.md) | Use automatic via placement, check enclosures and review [capacitor plate access](analog-layout/references/topics/capacitor-access.md). |
+| [Compaction](analog-layout/references/compaction.md) | Identify what sets the layout boundary and compare area and utilization. |
+| [Layout review](analog-layout/references/review.md) | Review opens, shorts, spacing, matching and [module pin access](analog-layout/references/topics/module-pin-access.md). |
+
+Use the active design rules for layer choices, dimensions and via generation. Example measurements are not process limits.
 
 [Codex Skills](https://learn.chatgpt.com/docs/build-skills) · [MIT License](LICENSE)

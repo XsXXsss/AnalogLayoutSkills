@@ -1,6 +1,6 @@
 # 器件匹配与共心布局
 
-[中文目录](../../README.zh-CN.md) · [English](../../device-matching/SKILL.md)
+[中文目录](../../README.zh-CN.md) · [English](../../analog-layout/references/device-matching.md)
 
 共心取决于两支器件的实际加权质心。ABBA 只表示排列顺序，不能单独证明共心。
 

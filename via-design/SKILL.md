@@ -1,36 +1,42 @@
 ---
 name: via-design
-description: "根据目标工艺确定接触孔和过孔的位置、数量及阵列排布，检查双面包围、多层叠孔、金属颈缩和 MIM、MOM 电容极板接出。"
+description: "Use the layout tool's default automatic via placement and verify generated contacts, via arrays, enclosures, stacks, metal necks and MIM or MOM capacitor access."
 ---
 
-# 过孔选型与阵列排布
+# Via selection and array placement
 
-过孔数量取决于上下两层实际可用的导体面积和工艺规则。评估可用区域时，排除候选过孔自带的金属，分别检查上下层走线对过孔的覆盖。
+Prefer the layout tool's built-in automatic via placement (Auto Via) with its default settings for the active process design kit (PDK) and project rules. Specify the net, layer pair or stack, permitted region, current, redundancy and matching requirements. Let the tool generate the via type, cut size, spacing, rows, columns and enclosures. Do not hard-code arrays or draw individual cuts.
 
-明确目标网络、起止层、可用位置、电流、冗余和对称要求。用目标工艺包（PDK）的过孔生成器求出孔径、间距、行列数及金属包围。不手画切孔，也不按单孔间距推算整个阵列。
+## Generate and inspect vias
 
-## 孔位选择
+1. Select only the same-net conductors that need a connection. Limit placement to their permitted overlap. Exclude other nets, device internals and existing vias. Leave intentional crossovers unconnected.
+2. Generate with the defaults first. Inspect the actual nets, layers, cuts, enclosures and nearby spacing. When checking support, use the conductors as they were before placement. Do not count the via's own metal as existing wire width.
+3. If the tool misses a connection, places too few cuts or creates a neck, adjust the access point or widen the continuous wire and regenerate. If automatic placement does not support that contact or still fails, use a PDK-approved standard via or contact generator. If no compliant option is available, identify the gap and leave it unconnected.
 
-- **线端和转角**：按实际线端的截断或外伸量检查包围。两条中心线交于一点，不代表两条线都能承接孔阵列。
-- **正交贯通和 T 形连接**：优先检查中心线的交点。T 形接入时只调整支线端点，保留贯通线的长度，分别检查两层的横向和纵向余量。
-- **同向重叠**：用真实重叠段确定孔位。两条线错开时按共同可用宽度排孔，不能按较窄一条线的全宽计算。
-- **器件接出**：狭长源漏引脚沿长轴中线落孔。栅接触在实际栅宽内尽量排满。只能容纳一排时，沿该排仍应尽量增加合法孔数。
-- **已有接触**：器件自带合格金属接触时，从现有引脚接出，不重复打孔。不同层重叠不代表连通。要求沿线打满孔的叠层走线需逐段检查，不能只在两端打孔。
-- **多层叠孔**：先找最上层与最下层的重叠区域，扣除中间层异网及其安全间距。对剩余的每块连续区域，逐层检查中间金属、孔阵列和叠孔许可，不跳过必要的接触层。
+For example, if two wide parallel supply lines need full via coverage, select the entire legal overlap. A single array at its center may establish continuity without filling the usable length.
 
-电容内部的孔可能与普通布线孔共用一个切孔层。给电容接线前按[电容极板接出](references/capacitor-access.md)核对孔实际连接的极板和允许外接的区域。
+## Select the placement region
 
-## 最大合法孔数
+- **Ends and corners:** Include actual truncation and end extensions. An intersection of centerlines does not guarantee support for both enclosures.
+- **Crossings and T junctions:** Check the centerline intersection first. At a T, preserve the through wire and adjust the branch end. Check margins in both directions on each layer.
+- **Parallel wires:** Use the actual overlap. For offset wires, the shared width may be less than the narrower wire.
+- **Device terminals:** Center source/drain vias on the long axis of a narrow terminal. Fill the legal gate-contact span. A single row may still fit multiple cuts.
+- **Existing contacts:** Reuse qualified device metal contacts. Overlap on different layers alone is not a connection. Check the full length of stacked wires where full coverage is required.
+- **Via stacks:** Intersect the outer conductors and exclude intervening obstacles with clearance. Check every remaining region for intermediate metal, cuts and stacking permissions. Do not skip required contact layers.
 
-1. 按实际朝向展开端口和走线。上下层分别扣除邻孔、电容另一极、异网、宽线和线端规则限制的区域。以真实轮廓计算，不将外框内的凹口计入可用面积。
-2. 对允许的位置、孔型、方向和行列组合逐一求值，读取实际切孔与双面包围。大阵列可能需要更大的孔距和包围。离线结果须与当前工艺版本、选项、参数和方向一致。
-3. 每一面的金属包围都应完整落在该层同网且已连成一片的导体或合法端子上。天然端点或同坐标直通叠孔如有例外，注明工艺或项目依据，逐层证明覆盖和导通。
-4. 核对孔距、最小面积、重复切孔、金属颈缩、电流、冗余和匹配。多组阵列共用一块区域时联合检查，在满足全部要求的方案中选孔数最多的一种。
+Capacitor contacts may share a cut layer with ordinary routing vias. Before placing them, check [capacitor plate access](references/capacitor-access.md).
 
-只验证了一个方向、限制了搜索行列数或缺少工艺实测数据时，注明已检查范围，不宣称已打满孔。缺少电流或降额数据时，不能判定电迁移（EM）检查通过。
+## Verify maximum legal fill
 
-## 空间不足时的处理
+1. Transform terminal and routing shapes into their placed orientation. Account for neighboring cuts, opposite plates, foreign nets, wide-wire and end rules on both sides. Exclude notches from the available area.
+2. For full fill, inspect the automatic result over the requested region. If maximality is unclear, compare permitted positions, via types, orientations and arrays using the process generator. Read the generated cuts and enclosures. Larger arrays may require different spacing. Cached results must match the process revision, options, parameters and orientation.
+3. Support each enclosure with continuous same-net metal or a legal terminal on that layer. Document any permitted terminal or aligned-stack exceptions and prove coverage and continuity at each level.
+4. Check cut spacing, minimum area, duplicates, necks, current capacity, redundancy and matching. Evaluate competing arrays jointly. Choose the highest legal cut count when full coverage is required.
 
-先调整阵列方向或在允许范围内更换孔位。空间仍不足时，连续加宽接入和引出线段，必要时调整器件位置。不得偏移源漏孔、缩小包围，或用孤立的大金属块补宽，形成窄—宽—窄的“狗骨头”结构。
+Report any search limits. A default result, one orientation or a capped search does not by itself prove maximum fill. Do not claim electromigration compliance without current and derating data.
 
-布线后回读实际图形，按网络和坐标记录所经层、孔型、方向、行列数、实际孔数、两面的承接导体、最小余量和更大阵列被排除的原因。孔位数和切孔数分开统计，器件与保护环自带的孔另计。
+## Resolve space limits
+
+Try another legal orientation or access point. Widen the full segment or move devices if needed. Never shift source/drain vias off axis, reduce enclosure or add isolated pads to create a narrow-wide-narrow dogbone.
+
+Read back the final geometry. Report net, coordinates, layers, via type, orientation, rows, columns, cuts, supporting conductors, minimum margin and why larger arrays were excluded. Count placement sites and individual cuts separately. Keep device and ring contacts separate.

@@ -1,12 +1,12 @@
-# 电阻阵列与抽头
+# Resistor arrays and taps
 
-排布图决定各段电阻处在什么环境中，网表决定各段的连接顺序。两者分别核对。阵列共心并不能证明抽头接对。
+Placement sets the environment of each segment. The netlist sets the connection order. Check them independently. A common centroid does not prove that the taps are correct.
 
-## 比例与位置
+## Ratio and placement
 
-将电阻拆成同型号、同尺寸、同方向的单位段。按每条支路的实际串并联关系计算阻值，另列端部和接触电阻。只有相同单位段按相同方式串联时，段数比才直接对应标称阻值比。
+Use unit segments of the same model, dimensions and orientation. Compute resistance from each branch's actual series and parallel topology. Account separately for contacts and end effects. Segment count alone gives the nominal resistance ratio only for equivalent series arrangements of identical units.
 
-带隙基准中的一例排布为 10 行 6 列。D 为外围假电阻，A 和 B 为工作单元：
+One bandgap array uses 10 rows and 6 columns. D denotes perimeter dummies. A and B are active units:
 
 ```text
 D D D D D D
@@ -21,13 +21,13 @@ D B B B B D
 D D D D D D
 ```
 
-B 有 28 段，A 有 4 段，外围 28 段不计入工作比例。以左下角单元中心为原点，行列等距且单位等权时，两组的质心都在 `(2.5 × 列距, 4.5 × 行距)`。B 更靠近边缘，仍需比较端部环境、热源距离和自热。假电阻按工艺及偏置要求处理。
+There are 28 B units, 4 A units and 28 excluded dummies. With uniform pitch, equal weights and the lower-left unit center as origin, both centroids are at `(2.5 × column pitch, 4.5 × row pitch)`. B reaches closer to the edges. Compare end conditions, heat sources and self-heating. Handle dummies according to the process and bias requirements.
 
-## 按节点接线
+## Connect by node
 
-1. 按网表列出每段的起点、终点和中间抽头。旋转或镜像后，按端子名称找到对应图形。不要用画面上下位置判断极性。
-2. 从一端沿串联次序逐段核对。优先在阵列内侧短接相邻段，用完整的端子窗口确定接线宽度和线端。检查另一端、相邻列和保护环，避免金属旁路任何有效电阻段。
-3. 并联单元的两端分别汇合。只有同侧端子已经物理接通，且没有独立取样要求时，才可从较靠近目标的端子引出。单独的电压取样线保留指定取样点。
-4. 对被挡住的抽头，比较换出口、在本层绕行和跨层接出。连同过孔两侧的包围复查间距，给后续必须穿过的长支路留出通道。
+1. Identify each segment's start, end and intermediate taps from the netlist. After rotation or reflection, locate terminals by identity, not by apparent top or bottom position.
+2. Follow the series order from one end. Prefer short internal links between adjacent segments. Size wire widths and ends for the full tap windows. Check opposite terminals, neighboring columns and rings for accidental bypasses.
+3. Join the two ends of parallel units separately. Use a closer equivalent exit only after the corresponding terminals are physically connected and no separate sensing requirement applies. Preserve designated voltage sense points.
+4. For a blocked tap, compare alternate exits, same-layer detours and layer changes. Include both via enclosures and reserve space for longer branches that must pass through.
 
-检查完成后，按抽头顺序列出相邻节点间的有效电阻段与并联数。若总阻值正确但抽头间段数不对，分压比例仍不符合设计。
+List the active series segments and parallel counts between consecutive taps. Even when total resistance is correct, a misplaced tap can give the wrong divider ratio.

@@ -1,19 +1,21 @@
-# 电容极板接出
+# Capacitor plate access
 
-分别列出两极的端子名、外部网络、可接线的金属层和允许放孔的区域。按器件实际朝向变换端子、极板和内部孔的位置。屏蔽端、衬底端另列，不凭端子名推断它们与底板同网。
+For each plate identify the terminal, external net, accessible layers and permitted via regions. Transform terminals, plates and internal cuts with the instance. Track shield and substrate terminals separately. Their names do not establish a connection to the bottom plate.
 
-## MIM：辨认接触孔接到哪一极
+## MIM: identify the electrode each cut reaches
 
-上下极板在平面上重叠是正常结构。某些工艺中，同一种切孔落在电极区内与落在区外，接到的导体不同。按当前器件和工艺的连接规则确认，不能把内部孔一律解释为上下布线金属直通。
+The two plates normally overlap in projection. In some processes the same cut layer connects different conductors inside and outside a dedicated electrode region. Check the device and process connectivity rules before treating a cut as an ordinary routing via.
 
-例如，器件自带的孔位于底板上方，但实际连接上方走线和专用电极，并未接到底板。若想接到底板，在相同电极区另打一孔，反而可能把底板网络接到另一极。应从底板指定的引出区接线，在允许的窗口换层。缺少器件连接规则时，不能推断新增孔的去向。
+For example, a native cut above the bottom plate may connect a wire to a dedicated upper electrode without touching the bottom plate. Adding a cut in the same electrode region for a bottom-plate route could short the plates. Use the designated bottom-plate extension and change layers only in its legal window. Do not infer the destination of a new cut without the device rules.
 
-## MOM：沿交指逐层追踪
+## MOM: trace the fingers layer by layer
 
-同一层上交错排列的金属指可能分属两极。由各自引脚沿指条、汇线和原有过孔追到可用的外接金属，逐级核对切孔和两面包围。已接到目标层的端子直接利用原有接点。不能因两根指条靠得近就跨接，也不能在指间空隙随意补孔。
+Interleaved fingers on the same layer may belong to opposite plates. Trace each pin through its fingers, buses and native vias to accessible metal. Check each cut and both enclosures. Reuse existing access at the target layer. Do not bridge adjacent fingers or insert cuts in apparent gaps.
 
-## 引出后复查
+For new external vias, use the tool's default automatic placement only within confirmed terminal access windows. Never select the entire capacitor. If the tool cannot distinguish the internal electrodes, use the process-approved access structure.
 
-- 在每一层把另一极的实际导体按适用间距向外扩展。检查新增走线、引脚和过孔两面的金属包围，另查切孔本身是否落入受限电极区。
-- 对每一极，从外部接线沿实际接触路径反查到原生端子。检查外部布线前后两极仍各自连续、彼此隔离。遇到原理图明确要求短接的特殊用途，单独核对指定短接点。
-- 记录最小净距、所在层和限制接出的具体图形。找不到合法孔位时，先换引出边或移动器件，不改动电容内部指条和孔。
+## Recheck after routing
+
+- Expand the opposite plate's conductors by applicable spacing on every layer. Check new wires, pins and both via enclosures. Check cuts separately for intrusion into restricted electrode regions.
+- Trace each external route back to its native terminal. Verify continuity within each plate and isolation between the plates before and after routing. Check any intentional schematic short specifically at its designated location.
+- Record the minimum clearance, layer and limiting shape. If no via fits, try a different exit or move the device. Do not edit internal fingers or cuts.

@@ -1,49 +1,49 @@
 ---
 name: layout-review
-description: "独立审查模拟版图的开路、短路、间距、匹配、屏蔽、供电及层次化模块引脚。比较候选方案，区分实测结果与未验证事项。默认只读。"
+description: "Independently review analog layouts for opens, shorts, spacing, matching, shielding, supplies and hierarchical pin access. Separate observations from unverified claims. Read-only by default."
 ---
 
-# 模拟版图质量审查
+# Analog layout review
 
-物理连通性检查包括两项：同一网络的端点应全部连通，不同网络之间应保持隔离。例如，差分输入分别接到对应栅极后，还需确认两路栅极之间没有意外的金属或过孔连接。
+Check continuity and isolation separately. Every required endpoint of a net must be reachable, and distinct nets must remain isolated. For a differential input, verify the path to each gate and check for accidental connections between the inputs.
 
-## 版本和器件核对
+## Verify revisions and devices
 
-记录顶层单元、网表和版图版本、工艺选项及设计要求。版图修改后重新读取实际图形，旧截图和报告不能用于判定新版。只有截图时，仅指出可疑位置及需要补测的项目。
+Record the top cell, netlist and layout revisions, active rule set and design constraints. After a change, read the updated geometry. Old screenshots and reports cannot qualify a new revision. With screenshots alone, identify suspect areas and the measurements needed.
 
-逐个器件核对型号、沟道长度、总宽定义、实际栅指数量、并联数量、朝向和端子映射。检查对称位置的接线、子单元实例、假管（dummy）、体端偏置和电源域。
+For each device check model, channel length, width convention, actual fingers, parallel units, orientation and terminal mapping. Include symmetric positions, child instances, dummies, body bias and power domains.
 
-## 开路与短路检查
+## Find opens and shorts
 
-按层次路径、实例、端子和接触位置区分接点。先核对端点清单，排除遗漏和重复。单独注明设计允许的分区或短接。
+Identify each contact by hierarchy path, instance, terminal and site. Reconcile the endpoint list before tracing. Note intentional partitions and shorts.
 
-展开子单元、阵列、保护环和过孔。按工艺规定的导电关系追踪实际路径，检查端子与金属的重叠、每级切孔和双面包围。同名标签不能证明连通。电阻体、晶体管沟道及电容介质不能视为短接导体。井、衬底和体接触单独检查。
+Expand child cells, arrays, rings and vias. Trace actual conductors using the applicable connectivity rules. Check terminal overlap, cuts and both enclosures at each transition. Matching labels do not prove continuity. Do not treat resistive bodies, transistor channels or capacitor dielectrics as shorts. Check wells, substrate and body contacts separately.
 
-| 检查项 | 判断依据 | 定位方法 |
+| Finding | Evidence | Localization |
 | --- | --- | --- |
-| 开路 | 同一网络的端点分属几块互不相连的导体 | 各选一个代表端点，定位缺失的线段、接触或过孔 |
-| 短路 | 同一片连续导体连接了本应隔离的网络 | 沿实际路径查找两网首次意外接触的位置 |
+| Open | Required endpoints of one net occupy disconnected conductors. | Pick a representative endpoint from each component and locate the missing wire, contact or via. |
+| Short | One continuous conductor joins nets that should be isolated. | Trace the path to the first unintended contact. |
 
-单独列出未连接任何端点的悬空金属。跨层次连接按[模块引脚与上层接线](references/module-pin-access.md)核对变换后的引脚、子单元导体和上层实际接线。边缘引脚还须到达规定边界。
+List floating metal without terminals separately. For [module pins](references/module-pin-access.md), check the transformed pin, child conductor and parent connection at the same location. Verify that edge pins reach the required boundary.
 
-已确认只有逻辑归属、实际缺线或缺孔时，标明“仅逻辑连接，物理未连接”并指出缺口。导出数据不完整时，标明“物理连通性未验证”，不直接判定开路。
+If a net has only logical assignments and a confirmed missing connection, report “logical only, physically unconnected” and locate the gap. If the export is incomplete, report “physical connectivity unverified” rather than declaring an open.
 
-## 几何、匹配与供电
+## Check geometry, matching and supplies
 
-- 逐层检查最小线宽和净距、拐角、线端、方向及网格。复核井和注入层、保护环接缝、孔阵列与邻线的条件间距。
-- 比较匹配器件的周围环境和走线路径。检查屏蔽线的参考电位及最长缺口，注明寄生和耦合是否经过提取。
-- 沿供电和回流路径定位最窄处，核对最坏工作状态及温度下的电流和压降。缺少相应数据时，不能仅凭线宽判定电迁移和压降（EM/IR）合格。
+- Check width, spacing, corners, line ends, routing direction and grid by layer. Include well and implant edges, guard-ring seams and conditional spacing between via arrays and nearby wires.
+- Compare device surroundings and paired routes. Verify the shield reference and longest gap. State whether parasitics and coupling were extracted.
+- Find the narrowest sections of supply and return paths. Check current and voltage drop at worst-case operating conditions and temperature. Width alone cannot establish electromigration or voltage-drop compliance.
 
-## 统计范围实例
+## Define what was measured
 
-一例 SKY130 五管 OTA 的 6 个外部引脚都到达边界。顶层互连有 111 处标准过孔，共 3156 个切孔。保护环自带的接触孔另计，不与布线孔相加后作为换层次数。
+In a five-transistor OTA example, six external pins reached the boundary. Top-level routing contained 111 standard via sites with 3156 cuts. Count guard-ring contacts separately. Individual cuts are not routing transitions.
 
-这版使用隔离工艺副本中派生的保护环模板。能从保护环沿金属追到电源引脚，只证明这段路径连续；体端所属的井和衬底内部导通还需要相应的提取规则。报告应注明工程模板的适用范围，不能将结果写成原工艺签核通过。
+The example used a derived guard-ring template in an isolated test library. A metal path from ring to supply pin establishes only that path. Conduction through the well and substrate requires the appropriate extraction rules. Document the template's scope without claiming process signoff.
 
-## 审查结果
+## Report findings
 
-每个问题注明网络、端点、层和坐标，列出规则来源、要求值、实测值、偏差及修改建议。在同一版本的总图和局部图上标明位置、导出时间、显示层和范围。总图还需检查器件分组、保护环、空白及重复走线。
+For each issue give net, endpoint, layer, coordinates, rule source, requirement, measurement, deviation and proposed fix. Mark it in an overview and detail view of the same revision. Include export time, visible layers and extent. Review groups, rings, gaps and duplicate trunks in the overview.
 
-分别列出通过、失败、未验证和不适用的项目，注明实际使用的工具与检查范围。看图和几何预检不能替代设计规则检查（DRC）、版图与原理图比对（LVS）、寄生提取（PEX）、后仿或 EM/IR 分析。仅要求预览时不自动运行签核。
+Separate passed, failed, unverified and inapplicable checks. State the tools and scope. Visual and geometric checks cannot replace design rule checking (DRC), layout versus schematic (LVS), parasitic extraction (PEX), post-layout simulation or EM/IR analysis. Do not run signoff for a preview request.
 
-仅比较工艺和约束一致、且满足硬性要求的方案。列出占地、栅与有源区利用率、金属图形数、分层线长、孔位数和切孔数，说明面积变化对关键走线的影响。
+Compare candidates only under the same rules and constraints after hard requirements are met. Report footprint, gate and active utilization, routed shape count, length by layer, via sites and cuts. Explain the effect of compaction on critical routes.

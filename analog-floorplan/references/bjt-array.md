@@ -1,19 +1,19 @@
-# 双极管阵列与集电极接触
+# BJT arrays and collector contacts
 
-先按原理图列出每组的发射极有效面积、工作电流、基极和集电极网络。把各端子与器件自带的接触环、井和衬底接触逐一对应。不要按环的颜色或器件类型推断电位。
+List each group's effective emitter area, operating current, base net and collector net. Map the terminals to the native contact rings, wells and substrate taps. Do not infer potential from color or device type.
 
-## 阵列位置与温度梯度
+## Placement and temperature gradients
 
-发射极有效面积比为 1:8、单位管相同时，可将小支路放在 3 × 3 阵列中心，大支路分布在外围。用有效发射极面积作权重核对质心。若单元面积或并联数不同，先重算比例。面积比不等于工作电流密度比，各支还要用实际电流除以有效面积。
+For a 1:8 effective emitter-area ratio using identical units, try the smaller branch at the center of a 3 × 3 array and the larger branch around it. Weight centroids by effective emitter area. Recalculate the ratio for different unit sizes or parallel counts. Current density also depends on bias: divide each branch current by its effective area.
 
-大阵列可先比较上边、下边和靠近放大器的方案。逐个比较到功率器件、启动支路等热源的距离，检查基极及发射极走线的电阻差。即使两组共心，中心和外围的散热条件仍可能不同。没有热分析时只报告位置和环境差异。
+Compare positions near the top, bottom and amplifier. Check distances from each unit to heat sources such as power and startup devices. Compare base and emitter wiring resistance. Even with coincident centroids, the center and perimeter may cool differently. Without thermal analysis, report only placement and environmental differences.
 
-## 分别核对横向、纵向拼接
+## Check abutment on each axis
 
-先保留各管独立放置、用金属连接集电极的方案。只有集电极 C 同网、井与偏置兼容，且工艺允许接触区拼接时，才比较共享方案。
+Keep a baseline with separate devices and externally connected collectors. Consider sharing only when the collectors (C) are on one net, wells and biases are compatible and the process permits abutting these contacts.
 
-1. 保留每颗器件原有的环和识别层。按实际朝向，分别量出左右相邻和上下相邻的 C 接触带位置。两轴的允许步距可以不同。
-2. 逐层检查接缝处的有源区、注入层、接触孔和金属，再检查四颗管交汇处。材料可合并不代表允许叠孔。孔重合、孔距不足或器件识别受影响时，放弃该拼接方式。
-3. 沿公共 C 逐颗追到目标偏置，单独核对基极 B、发射极 E。检查拼接没有引入 C 与 B、E 的短接，也没有提前并接本应独立的端子。外加隔离环不能代替器件原有的环。
+1. Preserve every native ring and recognition layer. Find the collector bands on horizontally and vertically adjacent devices after orientation transforms. The permitted pitches may differ.
+2. Inspect active, implants, cuts and metal at each seam and where four devices meet. Permission to merge material does not permit duplicate cuts. Reject a pitch that overlaps cuts, violates spacing or changes device recognition.
+3. Trace every collector through the common region to its bias. Check bases (B) and emitters (E) separately. Exclude unintended C-to-B or C-to-E connections and premature merging of separate terminals. An outer isolation ring cannot replace the native rings.
 
-一例九管带隙阵列的局部几何检查显示，C 接触区和金属各自连成一片，B、E 金属各有九个独立部分。阵列缩小后，模块外框仍由其他器件决定。这个结果只说明局部几何关系；公共 C 到电源引脚的路径、接缝处孔的合法性和最终提取的器件数量、面积比仍须分别验证。
+In a nine-device bandgap example, the collector active and metal each formed one connected region. Base and emitter metal each retained nine separate regions. Other devices still set the module boundary after the array shrank. This was a local geometry check. Verify the path to the power pin, legal cuts at seams and extracted device count and area ratio separately.

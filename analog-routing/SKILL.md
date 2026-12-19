@@ -1,61 +1,61 @@
 ---
 name: analog-routing
-description: "规划模拟版图中的器件接出、差分走线、多端汇线、屏蔽、供电和回流。比较布线方案，减少绕行、重复主干和不必要的换层。"
+description: "Plan analog terminal access, differential and multi-terminal routing, shielding, power and returns. Compare layouts for detours, duplicated trunks and unnecessary layer changes."
 ---
 
-# 模拟信号与电源布线
+# Analog signal and power routing
 
-优先复用已有的同网走线。例如，同一排器件的漏极已由横线相连，且输出引脚位于附近时，直接从该横线引出。遇到障碍、间距不足或无法满足电流和匹配要求时，再考虑换层。
+Reuse existing same-net metal first. If a row of drains already shares a bus near its output pin, extend that bus directly. Change layers when obstacles, spacing, current or matching constraints rule out the simpler route.
 
-安排走线前，为供电和回流、差分输入、高阻反馈、屏蔽及边缘引脚预留通道。普通信号的局部最短路径不应迫使关键网络绕行。
+Reserve space for supplies and returns, differential inputs, high-impedance feedback, shields and edge pins. A short ordinary connection should not force a critical net into a detour.
 
-## 器件端子接出
+## Route device terminals
 
-按实际朝向展开器件，找齐各端子的金属图形和额外必接端口（如 `mustConnect_*`）。同名引脚在器件内部可能互不连通。先接齐同一器件的各指和并联单元，再连接组内其他器件，最后接到其他组和引脚。
+Transform the actual device geometry and identify every terminal shape and mandatory subterminal required by the device definition. Shapes with the same pin name may be physically separate inside the device. Connect fingers and parallel units of one device first, then other devices in the group, then other groups and pins.
 
-- **栅极**：优先使用已有金属接触。只有多晶硅时，从本行向外等宽引出，完整覆盖接触孔所需的包围，避开相邻行的栅。多指栅优先用低层金属就近连接，与源漏或保护环冲突时再换层。
-- **源漏**：沿端口长轴中线落孔，从不穿过栅引线的一侧接出。引脚过窄时，按工艺允许的方式连续加宽接出线段，避免只在孔下局部补宽。
-- **电流镜**：先连接参考支路的各个漏极，再接到公共栅线。每个输出支路的漏极独立引出，优先共用本支路的一条主干。不同输出不得并接。公共源极应有完整的回流路径。
+- **Gates:** Use existing metal contacts when available. If only polysilicon is present, extend it out of this row at uniform width, support the contact enclosure and avoid adjacent gates. Collect fingers locally on low metal unless spacing to drains, sources or the ring prevents it.
+- **Sources and drains:** Center vias on the long axis of the terminal. Escape away from the gate access area. If a terminal is too narrow, widen the continuous access segment as permitted, not just the metal under the via.
+- **Current mirrors:** Collect all reference drains before tying them to the common gate. Route each output separately, preferably with one trunk per branch. Keep distinct outputs isolated and provide a complete source return.
 
-同一支路有多个接点时，按[多端汇线](references/multi-terminal-routing.md)比较同行直连、单主干和对称双主干。每完成一组连接，检查漏接、短路、间距和过孔包围。局部连接应独立满足要求，不能依赖后续主干补足。
+For multiple access points, compare direct row connections, one trunk and symmetric dual trunks using [multi-terminal routing](references/multi-terminal-routing.md). Check opens, shorts, spacing and enclosure at each group. Local connections must not depend on later trunks to complete them.
 
-## 差分走线与交叉位置
+## Route differential pairs
 
-栅线换位取决于相邻单元的支路归属。以 `A B B A` 为例，中间两个 B 属于同一支路，无需在对称轴处换位。分别检查 `A|B` 和 `B|A` 两处边界，能直连时优先直连，确需交叉时使用允许的相邻层。
+Gate crossovers depend on which branch owns each adjacent device. In `A B B A`, both middle units belong to B. Do not cross at the center merely for symmetry. Check the `A|B` and `B|A` boundaries. Route directly where possible and use permitted layers where a crossover is needed.
 
-比较两支的走线层、转弯、孔位和孔数。可先评估两路漏极同向引出、尾电流线反向引出的方案。单端镜像负载按实际电路连接。面对面栅线换位、漏极扇出和尾线的取舍见[差分对布线](references/differential-pair-routing.md)。
+Compare layers, bends, via locations and cuts on both sides. Consider routing both drains toward one side and the tail in the opposite direction. Follow the actual circuit for single-ended mirror loads. See [differential pair routing](references/differential-pair-routing.md) for facing rows, drain fanout and tail connections.
 
-若两支要求相同的金属覆盖范围，根据两侧端子和预定孔位的共同跨度确定线长。注明为匹配保留的延伸段及其寄生代价，未提取时标为未验证。
+Where equal metal coverage is required, derive a common span from the terminals and planned via sites of both branches. Identify matching extensions and their parasitic cost. Mark the cost unverified until extraction.
 
-## 线宽、净距与端点
+## Set widths, clearances and endpoints
 
-线宽取工艺下限、过孔包围、电流、匹配和信号要求中的最大值，向上选取合法尺寸。按目标工艺的方向、网格、间距和接触规则排列走线。每次换层均按实际生成的阵列核对双面包围，并在允许范围内打满孔。
+Take the largest width required by process minima, via enclosure, current, matching and signal constraints. Round up to a legal width. Follow process direction, grid, spacing and contact rules. For layer changes, prefer the tool's default automatic via placement in the intended same-net overlap. Check both generated enclosures and the full region for maximum legal fill.
 
-等宽线优先使用连续路径，避免锐角。根据线端的实际外伸量、最外侧端子、分支和过孔反算路径终点。已确定但尚未放置的孔也要计入。删除无用途的延伸段，局部连接优先采用满足要求的最低金属层。
+Use continuous paths for constant-width wiring and avoid acute angles. Derive endpoints from actual end extensions, outermost terminals, branches and via enclosures, including planned vias. Remove unused stubs. Prefer the lowest legal metal for local connections.
 
-平行线的净距按边缘计算：
+For parallel tracks:
 
-`净距 = 中心距 − (线宽一 + 线宽二) / 2`
+`edge clearance = center spacing − (width 1 + width 2) / 2`
 
-先满足孔、间距和电流要求，再按实际电流分配额外宽度。承载相同电流的匹配线尽量等宽。两排器件面对面时，整体镜像栅、源、漏走线。
+Meet via, spacing and current requirements before distributing extra width according to current. Keep matched tracks of equal current equally wide where possible. Mirror the entire gate, source and drain track set for facing matched rows.
 
-统计源漏金属覆盖率时，将指定层的源漏线投影到实际源漏端子上，用两者的交集面积除以端子总面积。计入线端，重叠只算一次，排除栅线和无关走线。分别报告覆盖率最低的一行和整体结果。该指标不同于版图利用率。无法达标时说明限制，不缩减孔阵列。
+To measure source/drain coverage, project the selected source/drain metal onto the actual source/drain terminals. Divide the intersection area by the union area of the terminals. Include end extensions, count overlaps once and exclude gate and unrelated wiring. Report the worst row and the overall ratio. This is not layout utilization. If the target cannot be met, explain the limit rather than shrinking via arrays.
 
-## 特殊网络
+## Special nets
 
-- **屏蔽线**：标出干扰源和受保护区段。检查屏蔽线的参考电位、回流路径、最长缺口、两侧对称性和附加电容。高阻线与时钟线相邻时，单独统计平行长度。
-- **电阻串**：按网表确认每个抽头，翻转后重新核对端点。优先在阵列内侧连接相邻两段，避免逐个引到外侧再折返。电阻本体不能作为短接线。
-- **电容**：分别识别两极的引脚。将另一极的同层轮廓按要求的净距向外扩展，走线、引脚及孔的金属包围均须避开该区域。上下极板可在投影上重叠，外部接线后两极仍须隔离。
-- **电源和地**：小模块可让行电源线与上层电源带直接重叠。例如 M2 接 M4 时，先求两层重叠区域，扣除 M3 异网及过孔的间距禁区，再放置 M3 过渡金属，分别连接 M2 与 M3、M3 与 M4。实际层号由工艺决定。
+- **Shields:** Identify the aggressor and protected span. Check reference potential, return, longest gap, symmetry and added capacitance. Track parallel exposure between clocks and high-impedance nets separately.
+- **Resistor strings:** Map each tap to the netlist after any flip. Prefer short links between adjacent sections inside the array. Never use the resistive body as a short.
+- **Capacitors:** Identify each plate's access. Expand the opposite plate on each layer by the required clearance. Keep external wires, pins and via enclosures out of this region. Plates may overlap in projection while remaining electrically separate.
+- **Supplies and ground:** Compact blocks may use local overlap between row feeds and upper rails. Intersect the lower feed and upper rail, exclude obstacles and their clearances on each intervening layer, then place transition metal and connect each adjacent layer pair.
 
-大型阵列可比较多条并行电源线组成的网格。分电源域核对各行的供电与回流，不能假定各条线或各个孔平均分担电流。直连和网格的适用条件、整段漏孔检查见[电源与回流](references/analog-power-routing.md)。
+For large arrays, compare a distributed grid. Verify each row's supply and return in its own domain. Do not assume uniform current sharing between wires or cuts. See [power and return paths](references/analog-power-routing.md) for topology selection and missed via regions.
 
-## 方案比较
+## Compare alternatives
 
-引脚须与同网同层金属实际重叠。要求从边缘接出时，走线应从内侧接到边界，不得用上层金属扩大外框。
+Pins must overlap same-net metal on the correct layer. Where edge access is required, approach from inside without enlarging the boundary with upper metal.
 
-在相同布局下，先排除漏接、短路或违反约束的方案。再比较金属图形数量（`path + rect + polygon`）、分层线长、转弯次数和最高用层。孔位数与实际孔数分开统计，器件和保护环自带的金属、引脚标记另计。
+Hold placement fixed and reject incomplete, shorted or noncompliant candidates. Compare routed shape count (`path + rect + polygon`), length per layer, bends and highest layer used. Count via sites and cuts separately. Account for native device metal, ring metal and pin markers separately.
 
-指出重复主干和差分两支差异最大的线段。遇到绕行时，标明障碍所在层和缺少的空间。原定位置放不下孔阵列时，可移动接点、调整汇线位置或改用其他允许的层。一条路径受阻，不能据此断定整网无解。
+Identify duplicate trunks and the largest differences between paired routes. Report the obstructing layer and clearance deficit for each detour. If an array does not fit, try moving the tap, changing the collector location or using another permitted layer. A blocked path does not prove the net is unroutable.
 
-资料不足时只给出布线方案，不推测尺寸或电流余量。
+With incomplete data, provide a routing proposal without inventing dimensions or current margins.

@@ -1,33 +1,33 @@
-# 差分对布线
+# Differential pair routing
 
-先从原理图确认两路输入、两侧漏极的实际去向和公共尾节点。布线时给两路输入同时留位置。单端镜像负载的参考端和输出端功能不同，不强求两条漏线等长。
+Identify both inputs, actual drain destinations and the common tail from the schematic. Reserve space for both inputs together. With a single-ended mirror load, the reference and output serve different functions. Do not force equal drain lengths.
 
-## 两行栅线换位
+## Exchange gate tracks in facing rows
 
-将翻转后的上下两行按同一个物理方向读出。以面对面接出的两行为例：
+Read both rows in the same physical direction after applying the placement transforms. For example:
 
 ```text
-上行   A | B   B | A
-下行   B | A   A | B
+Upper   A | B   B | A
+Lower   B | A   A | B
 ```
 
-若两条栅线分别沿靠近本行的轨道接入，左右两处竖线标记的边界需要交换轨道。中间两列的归属不变，中心处不必再交叉。若栅极改从外侧接出，按实际接线顺序重新判断。
+If each gate taps the track nearest its row, the tracks exchange positions at the two marked boundaries. Ownership does not change between the middle columns. No center crossover is needed. For outer gate access, derive transitions from the actual access order.
 
-换位时，检查两条线进入、跨越和离开交叉区的完整路径。两网交叉处用不同导电层，过孔只放在各自网络需要换层的位置。可在第二处换位时交换两支所经的层，比较各层长度和过孔差异。局部空间还要容纳源漏接出和衬底接触条。空白通道中能放下的交叉，在器件之间不一定可用。
+Check the complete entry, crossing and exit for both routes. Cross the two nets on distinct conductive layers. Place vias only where each net changes layers. At the second exchange, consider reversing the layer assignments to balance lengths and via counts. Allow room for source/drain access and substrate taps. A crossover that fits an empty channel may not fit between devices.
 
-## 漏极和公共尾线
+## Connect drains and the common tail
 
-先比较两路漏极向同侧引出、公共尾线向另一侧引出的方案。逐行接齐各指，核对尾线从每侧源极到汇合点的电阻差，以及汇合后承载总电流的窄段。漏极逐端追到指定输出，计入支线、主干和最后到引脚的转接。
+Try routing both drains toward one side and the tail toward the other. Connect every finger in each row. Compare resistance from each side's sources to the common node. Check any narrow section carrying the combined current. Trace every drain through its branch, trunk and final connection to the correct output pin.
 
-有明确配对时，按器件和端子逐对比较分层长度、宽度、换层次数、相邻平行线及屏蔽环境。没有一一对应关系时，可将两侧分别按换层次数、再按路径长度升序排列。仅在数量相同、口径一致时比较同排名差值，不能把排序自动当成器件配对。
+With an explicit pairing, compare corresponding terminals by layer length, width, transitions, parallel exposure and shielding. Otherwise sort each side by transition count, then path length, both ascending. Compare equal ranks only with equal endpoint counts and consistent measurements. Sorting does not establish device pairs.
 
-## 较短的方案也可能加大两侧差异
+## A shorter route can increase imbalance
 
-一例差分对固定了器件、行内接线和输出引脚位置，每侧有 16 个漏端，只调整漏极主干和转接线：
+In a comparison with 16 drain endpoints per side, device positions, row wiring and output pins stayed fixed. Only drain trunks and transfers changed.
 
-| 规划指标 | 方案一 | 方案二 |
+| Planned metric | Option 1 | Option 2 |
 | --- | ---: | ---: |
-| 最长漏端到引脚路径（µm） | 42.142 | 36.324 |
-| 两侧同排名路径的最大长度差（µm） | 8.916 | 9.214 |
+| Longest drain-to-pin path (µm) | 42.142 | 36.324 |
+| Largest length difference at equal rank (µm) | 8.916 | 9.214 |
 
-方案二缩短了最长路径，但最大长度差增加了 0.298 µm。若约束是该差值不能增加，就保留方案一。表中比较的是走线几何，电气失配仍要根据提取的电阻、电容和耦合判断。
+Option 2 shortened the longest path but increased the largest equal-rank difference by 0.298 µm. Keep option 1 if that metric must not increase. These are geometric comparisons. Evaluate electrical mismatch with extracted resistance, capacitance and coupling.

@@ -1,28 +1,28 @@
-# 多输出电流镜阵列
+# Multi-output current mirror arrays
 
-先确定每个输出实际用了哪些单位管，再安排支路的位置。全阵列总宽正确，仍可能有两个输出接反或漏接一组并联管。
+Map each output to its actual units before placing branches. An array can have the correct total width while two outputs are swapped or an entire parallel group is missing from a branch.
 
-## 按支路换算
+## Calculate unit counts per branch
 
-同型号、同沟道长度、同偏置条件下，选择相同的单位管。用每条支路包含全部并联器件的目标总宽除以单位管总宽。结果不是整数时，重新选择单位或确认允许的分解方式，不对单支路取整。不同器件模型、级联管和开关管分开核对。
+Choose identical units of the same model and channel length under comparable bias conditions. Divide each branch's total target width, including all parallel devices, by the width of one unit. If the result is not an integer, change the unit or confirm an allowed decomposition. Never round a single branch independently. Count different models, cascodes and switches separately.
 
-一例 14 路电流镜用两个单位管实现参考支路。各支路均分成两组并联管：
+In one 14-output mirror, the reference used two units. Every branch had two parallel groups:
 
-| 支路 | 每组单位管数 | 两组合计 | 漏极去向 |
+| Branch | Units per group | Total for both groups | Drain destination |
 | --- | ---: | ---: | --- |
-| 参考 | 1 | 2 | 参考节点，按原理图连接公共栅 |
-| 每路 2 倍输出 | 2 | 4 | 本路输出 |
-| 每路 4 倍输出 | 4 | 8 | 本路输出 |
-| 每路 8 倍输出 | 8 | 16 | 本路输出 |
+| Reference | 1 | 2 | Reference node, tied to the common gate as specified |
+| Each 2× output | 2 | 4 | Its own output |
+| Each 4× output | 4 | 8 | Its own output |
+| Each 8× output | 8 | 16 | Its own output |
 
-这版共 98 个工作单元，排成 7 行，每行 14 个。每行两端各有一个假管，实放 112 个。假管不计入倍率。单元数只能核对几何比例，输出电流误差还受工作点和布线压降影响。
+The example used 98 active units in 7 rows of 14. One dummy at each row end brought the placed count to 112. Exclude dummies from ratios. Unit counts establish geometric ratios, not current accuracy. Operating points and voltage drop still matter.
 
-## 安排参考与输出
+## Place the reference and outputs
 
-- 比较参考支路靠近偏置入口和靠近阵列中心两种位置。前者可缩短敏感的参考接线，后者可减小到远端栅极的最大距离。比较各端的栅线长度、耦合及源极回流压降。
-- 先把同一并联组排成连续块，同一输出的各组相邻。上例中 16 个单位放不进一行，可将两个 8 单位块放在相邻行并上下对齐。跨行时保留本支路独立的漏极通道。
-- 梯度要求较严时再比较交错方案。按工作单元实际坐标重算质心，并计入新增的跨行线和换层。不能以交错数量代替匹配判断。
+- Compare a reference near the bias entry with one near the center. The first can shorten the sensitive reference connection. The second can shorten the longest gate path. Compare gate lengths, coupling and source return drops.
+- Keep each parallel group contiguous and neighboring groups of one output together. A 16-unit branch does not fit in one row of 14. Try two aligned blocks of 8 in adjacent rows, with a dedicated drain channel for that output.
+- Compare interleaving if gradient requirements justify it. Recalculate centroids from actual active unit coordinates. Include the cost of extra cross-row wiring and layer changes.
 
-## 逐路复核
+## Trace each output
 
-按原理图位序列出“输出名 → 原理图器件 → 并联组及行列 → 漏极汇线 → 引脚”。沿每个引脚反向追踪，核对该接的单元无遗漏，其他输出未接入。参考管的漏栅连接只适用于原理图规定的支路。互补阵列分别查两侧的偏置和源极回路，再核对需要汇合的输出。
+In schematic port order, list: output name → schematic device → parallel group and row/column → drain bus → pin. Trace backward from each pin. Include every required unit and exclude other outputs. Tie drains to gates only where specified. In complementary arrays verify both bias networks and source returns before checking which outputs should join.

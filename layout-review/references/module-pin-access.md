@@ -1,21 +1,21 @@
-# 模块引脚与上层接线
+# Module pins and parent routing
 
-按实例路径找到子单元的正式端子及其引脚，核对父层连接的网络。相同单元放置多次时，分别处理各实例的旋转、镜像、平移和阵列偏移，不能只检查第一个实例。
+Locate the child's formal terminal and physical pin by instance path. Confirm the parent net mapping. For repeated cells, apply each instance's rotations, reflections, translations and array offsets, not just those of the first occurrence.
 
-## 检查接触位置
+## Check the contact region
 
-对于引脚标记与制造金属分开的版图，先把实际引脚和导体变换到父层坐标。限定接入窗口时，窗口应落在指定引脚内。按工艺的层和用途映射，检查同一位置的公共面积：
+Where pin markers are separate from manufacturing metal, transform the real pin and conductors into parent coordinates. Any specified access window must lie within the designated pin. Use the applicable layer and purpose mapping to find the common area at the interface:
 
-`接触区 = 合法引脚窗口 ∩ 子单元实际导体 ∩ 父层同层接入金属`
+`contact region = legal pin window ∩ child conductor ∩ parent metal on the same layer`
 
-接触区要有正面积，并满足适用的最小接触要求。父层若直接通过过孔接入，用过孔在接口这一面的实际金属包围检查，再沿切孔追到另一面。
+Require positive area and all applicable minimum contact conditions. For a direct parent via, check the actual enclosure on the interface side and trace the cuts to the other side.
 
-例如，子单元的走线只覆盖引脚左端，父层走线只覆盖右端，两者之间有空隙。它们都碰到了引脚标记，实际金属却没有相交。扩大标记或移动文字都不能补上这段断线。
+For example, the child wire may cover only the left end of a pin marker and the parent wire only the right end. A gap between the two wires remains open even though both touch the marker. Enlarging the marker or moving the label does not bridge the gap.
 
-## 边缘引脚
+## Check edge pins
 
-从已有主干出发，比较允许引出的各条边。把上层走线方向、相邻引脚间距、换层空间和差分两侧环境一起考虑。最近的边若被保护环或电源带挡住，优先比较其他合法出口。
+Compare allowed edges from the existing trunk. Consider parent routing direction, pin spacing, via access and the surroundings of both differential branches. If a ring or supply blocks the nearest edge, compare other legal exits.
 
-边界固定时，按原定边界检查走线和引脚从内侧到边，计入线端外伸和孔的包围。不能先让金属伸出，再用变大的外框证明已到边。内部接口只检查规定的接入窗口，不强制拉到模块外缘。
+For a fixed boundary, approach it from inside with both conductor and pin. Include line-end extensions and via enclosures. Do not extend metal outside the intended boundary and then claim edge access against the enlarged outline. Internal interfaces need only meet their specified access window.
 
-逐个引脚列出实例路径、端子、父层网络、接入层、接触区及未接通的一侧。缺少子单元实际金属时，只能确认逻辑映射，物理连通性未验证。
+For each pin, report instance path, terminal, parent net, access layer, contact region and any disconnected side. Without actual child metal, only the logical mapping can be confirmed. Physical continuity remains unverified.

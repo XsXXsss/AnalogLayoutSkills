@@ -1,26 +1,26 @@
-# 多端汇线
+# Multi-terminal routing
 
-同一颗原理图器件的并联单元分布在多行时，逐对连接往往重复经过中间行。先按器件和端子分组，再比较整组走线。
+When parallel units of one schematic device span several rows, pairwise routes can duplicate wiring on the middle rows. Group access points by device and terminal before comparing routes for the group.
 
-| 端点分布 | 优先比较的接法 | 需要排除的情况 |
+| Endpoint pattern | Candidate | What can rule it out |
 | --- | --- | --- |
-| 同行，已有同网横线 | 沿原线接齐端子，从靠近目标的一端引出 | 原线中断，或引出后线宽不能承载合计电流 |
-| 多行，有共同可用列 | 每行一条短线，接到同一条贯通主干 | 中间行缺少落孔空间，主干穿过异网或占用其他组的必经通道 |
-| 端点分居两侧 | 单主干与左右双主干分别试排 | 双主干没有合法汇合点，或两侧引入新的寄生差异 |
+| One row with an existing same-net bus | Connect along the bus and exit near the destination. | A break or insufficient width for combined current. |
+| Multiple rows with a common access column | One short branch per row to a continuous trunk. | No legal via on a middle row, a foreign net or a corridor reserved for another group. |
+| Endpoints on opposite sides | Compare a single trunk with two symmetric trunks. | No legal merge point or worse parasitic imbalance. |
 
-每行先标出允许接入的范围，扣除异网间距和孔的双面包围。将各行剩余的可用列取交集，再检查行间能否贯通。没有共同列时，可调整出口或分段汇合，不要把每行单独可用误判为全程可走。
+Mark each row's legal tap regions after accounting for clearance and both via enclosures. Intersect the available columns across rows, then check continuity between them. If there is no common column, move the exit or merge in stages. A legal tap on each row alone does not establish a through route.
 
-从预定出口逐个回查所有并联单元，包括中间行和额外必接端口。交叉在不同层的线要逐处核对过孔。检查本组时暂不借用其他器件的汇线，避免漏接的中间行被上层同网绕路掩盖。
+Trace from the proposed exit to every parallel unit, including middle rows and extra mandatory pins. Check each intended layer transition. Test local collection without relying on other devices' wiring. A later same-net detour can mask a missing local tap.
 
-## 四行汇线对照
+## Four-row comparison
 
-一例带隙电路对 47 组局部连线分别比较了逐对相连和共用主干：
+One bandgap example compared 47 local groups:
 
-| 统计项 | 逐对相连 | 共用主干 |
+| Measure | Pairwise links | Shared trunk |
 | --- | ---: | ---: |
-| 路径记录 | 423 | 235 |
-| 过孔记录 | 282 | 188 |
-| 各组内按层对和位置去重后的孔位合计 | 200 | 188 |
-| 中心线长度合计（µm） | 1362.72 | 1198.72 |
+| Path records | 423 | 235 |
+| Via records | 282 | 188 |
+| Via sites, deduplicated within each group by layer pair and position | 200 | 188 |
+| Total centerline length (µm) | 1362.72 | 1198.72 |
 
-旧方案重复记录了部分孔位。过孔记录少了 94 条，实际候选孔位只少了 12 处。这里比较的是局部布线方案，不能据此推算整块版图的面积或寄生变化。
+The old plan recorded some sites more than once. The new plan removed 94 via records but only 12 distinct candidate sites. These are local routing comparisons, not measurements of overall area or parasitic reduction.

@@ -1,52 +1,52 @@
 ---
 name: device-matching
-description: "设计或检查差分对、电流镜、电阻、电容和双极管阵列的匹配。核对共心、交指、镜像倍率、电阻抽头、边缘假管（dummy）和成对走线。"
+description: "Design or review matching in differential pairs, current mirrors, resistor, capacitor and BJT arrays. Check centroids, interdigitation, taps, edge dummies and paired routes."
 ---
 
-# 器件匹配与共心布局
+# Device matching and common-centroid layout
 
-共心取决于两支器件的实际加权质心。ABBA 只表示排列顺序，不能单独证明共心。
+Check the weighted centroids of the actual devices. An ABBA sequence specifies order, not a common centroid.
 
-## 质心计算
+## Calculate the centroids
 
-按实际位置、旋转和镜像展开所有子单元和阵列。分别计算两支器件的横、纵质心坐标，排除边缘假管（dummy）。
+Expand each instance and array with its actual translation, rotation and reflection. Compute the x and y coordinates for each branch separately, excluding dummies.
 
-`质心坐标 = Σ(单元坐标 × 权重) / Σ权重`
+`centroid coordinate = Σ(unit coordinate × weight) / Σ(weight)`
 
-相同单元取等权重。单元大小不同时，按匹配目标选取权重，例如同沟道长度的 MOS 采用有效沟道宽度，双极管采用有效发射极面积。
+Use equal weights for identical units. For unequal devices, choose a weight appropriate to the matching objective, such as effective channel width for MOS devices of equal length or effective emitter area for BJTs.
 
-以同一行的四个等权单元为例，A、B 分别代表差分对的两支：
+Consider four equally weighted units in one row, with A and B denoting the two branches:
 
-| 从左到右 | A | B | B | A |
+| Left to right | A | B | B | A |
 | --- | ---: | ---: | ---: | ---: |
-| 中心横坐标（µm） | 0 | 2 | 5 | 8 |
+| Center x (µm) | 0 | 2 | 5 | 8 |
 
-A 支的质心横坐标为 `(0 + 8) / 2 = 4 µm`，B 支为 `(2 + 5) / 2 = 3.5 µm`。两支相差 0.5 µm，因此该排列不共心。
+The x centroids are `(0 + 8) / 2 = 4 µm` for A and `(2 + 5) / 2 = 3.5 µm` for B. They differ by 0.5 µm despite the ABBA order.
 
-报告每支的总权重、两支质心的横纵偏差和距中心最远的单元。共心有助于抵消一阶梯度，不能据此推算电气失调。
+Report total weight per branch, the x and y differences, and the unit farthest from each centroid. A common centroid can reduce sensitivity to first-order gradients. It does not predict electrical offset.
 
-## 阵列排列
+## Choose an arrangement
 
-根据电流比例、输入失调或温漂要求，确定匹配对象和允许偏差。
+Identify the devices and tolerances that matter for current ratio, input offset or temperature drift.
 
-- **差分对**：比较单行 `ABBA`、双行 `AB/BA` 或四行 `AB/BA/BA/AB`。逐行核对间距、朝向、接线位置和边缘单元。翻转后的电气等效性取决于工艺，不能为追求对称而互换源漏。
-- **电流镜**：按相同单位管实现比例。例如 1:2:4 的三条支路分别使用 1、2、4 个单位。优先连续排列同一支路，再核对实放数量。多档比例、跨行分块和输出位序见[电流镜阵列](references/current-mirror-array.md)。
-- **电阻**：比较方向、端部接触、串并联节点和温升。共心排布与串联次序分开核对，见[电阻阵列与抽头](references/resistor-array.md)。
-- **电容**：比较极板朝向、边缘耦合、相邻走线和 dummy 电位。
-- **双极管**：核对有效发射极面积与热环境，不能用器件外框面积计算比例。
+- **Differential pairs:** Compare one row of `ABBA`, two rows of `AB/BA` or four rows of `AB/BA/BA/AB`. Check pitch, orientation, access and row ends. Verify process support for reflections. Never swap source and drain for visual symmetry.
+- **Current mirrors:** A 1:2:4 ratio can use 1, 2 and 4 identical units. Keep each branch contiguous initially and verify the placed counts. For ratios, row splits and output ordering, see [current mirror arrays](references/current-mirror-array.md).
+- **Resistors:** Compare orientation, end contacts, series and parallel nodes, and heating. Check the centroid pattern separately from electrical order. See [resistor arrays and taps](references/resistor-array.md).
+- **Capacitors:** Compare plate orientation, fringe coupling, nearby wires and dummy bias.
+- **BJTs:** Compare effective emitter area and thermal environment. Do not use the device bounding box to infer the ratio.
 
-## 边缘环境和假管
+## Match edge conditions
 
-核对型号、沟道长宽、井和体接触。比较两侧到井边、保护环及热源的距离，以及上方金属覆盖和周围填充。
+Check models, channel dimensions, wells and body contacts. Compare distances to well edges, guard rings and heat sources, and compare overlying metal and nearby fill.
 
-沿每行的排列方向，分别找出离左右两端最近的工作管。核对它与外侧假管之间的实际栅距、扩散间距和朝向。两端各有一个假管，但其中一侧隔着控制管，仍不能认定两侧环境相同。重新折叠或翻转后，按新位置重新找相邻器件。
+Locate the first and last active device along each row. Measure gate pitch, diffusion spacing and orientation relative to the adjacent dummy. A control device between the dummy and the active device on one side breaks equivalence. Identify the neighbors again after refolding or flipping a row.
 
-需要保护阵列边缘时，两端优先放置同规格 dummy。普通控制管不必默认添加。根据电源域将栅、源、漏和必要的体接触接到安全电位。源漏已同电位时，可先在本地连接各指的栅，再用一条等宽短线接到已接电源的源极或漏极，避免浮栅。
+Where edge protection is needed, start with matching dummies at both ends. Ordinary controls need not have dummies. Connect gate, source, drain and required body contacts to safe potentials in the correct domain. If source and drain are already at the same safe supply, collect the gate fingers locally and use a short, uniform-width tie to a supplied terminal. Leave no floating gates.
 
-将 dummy 从四指改为两指时，保留原版并比较最近栅距、边缘扩散区、井距、应力和接触环境。设计要求同规格时，未经批准不能减指。单侧删除或用填充补足面积均不能保证匹配。
+When reducing a dummy from four fingers to two, keep the baseline. Compare nearest gate spacing, edge diffusion, well distance, stress and contact environment. Do not reduce fingers without approval if identical dummies are required. Removing one end or replacing it with fill does not establish matching.
 
-## 配对走线
+## Compare paired routes
 
-从对应端子到汇合点、再从汇合点到引脚，分段比较走线层、各层长度和宽度、转弯、过孔位置及孔数、与邻线平行的长度。指出差异最大的线段。
+Compare corresponding terminals to collection points, then collection points to pins. For each segment check layer, length and width per layer, bends, via locations and cuts, and parallel exposure to neighboring wires. Identify the largest differences.
 
-单端输出和镜像参考支路功能不同，不按坐标强行配对。无一一对应关系时，分别列出各支路的数据。缺少尺寸或容差时只报告可测差异。判断电气匹配还需核对提取后的电阻差、电容差、耦合和相关工况下的仿真结果。
+Do not pair a single-ended output with a mirror reference solely by position. Without a one-to-one mapping, report the two distributions separately. If dimensions or tolerances are missing, report measurable differences only. Electrical matching requires extracted resistance and capacitance differences, coupling and simulation under the relevant operating conditions.

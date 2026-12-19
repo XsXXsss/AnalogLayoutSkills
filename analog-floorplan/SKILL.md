@@ -1,53 +1,53 @@
 ---
 name: analog-floorplan
-description: "规划模拟器件的分组、行列、朝向和间距，检查双极管阵列的拼接条件。根据实际器件及端口图形，确定栅极、源漏和体接触所需的布线空间。"
+description: "Plan analog device groups, rows, orientation, spacing and BJT arrays. Size routing channels for gate, source, drain and body access from actual device geometry."
 ---
 
-# 模拟版图布局与器件间距
+# Analog floorplanning and device spacing
 
-器件间距既要满足制造规则，也要留出端子的接线空间。两排 MOS 面对面放置时，应同时安排栅接触、源漏过孔和衬底接触条。若两路输入无法分别接出，应调整行距或器件朝向。
+Reserve room for terminal access as well as manufacturing clearance. When MOS rows face each other, place gate contacts, source/drain vias and substrate taps together in the channel plan. If the two inputs cannot escape independently, adjust row spacing or orientation.
 
-## 功能组排布
+## Place functional groups
 
-核对各组的器件数量、体端偏置、匹配和隔离要求。结合电源、引脚和热源的位置，让需要短线相连的端口彼此靠近，优先给高阻节点、差分输入和反馈线留出通道。
+Confirm device counts, body bias, matching and isolation for each group. Place terminals that need short connections close together, considering supplies, pins and heat sources. Reserve channels for high-impedance nodes, differential inputs and feedback first.
 
-| 电路 | 候选排布 | 检查重点 |
+| Circuit | Placement options | Check |
 | --- | --- | --- |
-| 差分输入级 | 比较单行交指与双行面对面放置 | 中间通道应能容纳两路栅线换位。保护环或衬底接触占用孔位时，可从外侧引出栅极。保留两路漏极和公共源极的出口。 |
-| 五管 OTA | 输入对位于尾管与镜像负载之间，也可将其中两组并排放置 | 比较尾节点和镜像栅线的长度、独立保护环占用的高度。区分镜像参考端与单端输出的接法。 |
-| 两级放大器 | 补偿电容对应的极板靠近级间高阻节点 | 两极分别接出。大摆幅输出远离输入，供电回流避开对称走线通道。 |
-| 带隙基准 | 偏置阵列沿长边放置，启动管靠近注入点。大型双极管阵列可布置在上边或下边 | 与居中放置相比，优先保持 MOS 行完整，同时比较线长、隔离和温度梯度。 |
+| Differential input stage | Compare a single interdigitated row with two facing rows. | Fit both gate tracks and any crossover. If a ring or tap blocks the vias, consider outer gate access. Keep exits for both drains and the common source. |
+| Five-transistor OTA | Place the input pair between the tail and mirror load, or put two groups side by side. | Compare tail and mirror gate lengths and the height of separate guard rings. Distinguish the reference node from the single-ended output. |
+| Two-stage amplifier | Face the relevant compensation plate toward the high-impedance interstage node. | Route the plates separately. Keep the large-swing output away from the inputs and the supply return out of matched routing channels. |
+| Bandgap reference | Place the bias array along a long edge and startup devices near the injection point. Try the BJT array above or below the MOS rows. | Compare with a central placement for MOS row continuity, wire length, isolation and thermal gradients. |
 
-带隙基准的有效发射极面积比为 1:8 且单元相同时，可在中心放一颗双极管，周围放八颗。检查两支与热源的距离、基极及集电极的接法，并核对电阻比例与抽头顺序。比较单元独立放置与共用集电极接触时，按[双极管阵列](references/bjt-array.md)分别核对横向和纵向的拼接条件。
+For a 1:8 effective emitter-area ratio using identical units, try one BJT at the center and eight around it. Check heat sources, base and collector connections, resistor ratios and tap order. Compare separate devices with shared collector contacts using the horizontal and vertical checks in [BJT arrays](references/bjt-array.md).
 
-普通电流镜优先将同一支路的器件连续排列。有明确的梯度或精度要求时，再比较交错排布。匹配用的假管（dummy）通常放在行首和行尾，随阵列一起旋转。用于补齐外形的假管单独记录，两类都要预留接到安全电位的路径。
+Keep units of each ordinary mirror branch together unless gradient or precision requirements justify interleaving. Place matching dummies at row ends and rotate them with the array. Track dummies used only to complete a shape separately. Reserve safe bias connections for both kinds.
 
-上下互补管共用中间通道时，可让栅、漏朝内，源极朝电源。翻转后按实际端口检查，不能互换源漏。级联管挡住出口时，调整行序或接出方向。无关的精密匹配组不应为节省面积共用保护环。
+When complementary groups share a channel, consider facing gates and drains inward and sources toward their supplies. Verify the actual transformed terminals. Do not swap source and drain. Adjust row order or access direction if a cascode blocks an exit. Keep unrelated precision groups in separate rings.
 
-## 最小放置步距
+## Find the minimum placement pitch
 
-按实际朝向将器件、端口、接触和走线变换到同一坐标系，统一制造网格。间距应按制造图形计算，不用标记层或器件外框替代。
+Transform devices, terminals, contacts and wires into one coordinate system on the manufacturing grid. Use physical mask edges, not markers or device bounding boxes.
 
-沿水平方向排列两颗器件时，对纵向投影相交且必须分开的矩形，按下式计算：
+For a horizontal pair of rectangles with overlapping vertical projections that must remain separate:
 
-`最小横向步距 = 左管图形的右边坐标 − 右管图形的左边坐标 + 要求的净距`
+`minimum horizontal pitch = right edge of the left device − left edge of the right device + required clearance`
 
-两个坐标分别相对各自的放置原点。逐层计算，包含接线和孔的包围。取最大值并向上对齐到合法格点，记录限制层、实际净距和规则下限。
+Measure each edge relative to its own placement origin. Evaluate all relevant layers, including wires and via enclosures. Round the largest requirement up to the next legal grid point. Report the limiting layer, measured clearance and rule minimum.
 
-- 同类注入层或同电位井仅在工艺和隔离要求允许时合并。注入层可合并不代表有源区可以共用。
-- 行距应容纳栅接触、源漏引线、过孔两面的金属包围和体接触条，避免相邻行意外共栅。
-- 按保护环最宽的材料计算占地，计入井和注入层填充。斜边、拐角、线端、宽线、长距离平行走线和掩模着色另按实际图形检查。
+- Merge like implants or equal-bias wells only when process and isolation rules permit. Implant merging does not authorize shared active.
+- Allow room for gate contacts, source/drain escapes, both via enclosures and body taps. Do not accidentally join gates across rows.
+- Include the widest ring material and any well or implant fill. Check corners, diagonal edges, line ends, wide wires, long parallel runs and mask coloring separately.
 
-## 走线通道的宽度
+## Size routing channels
 
-在通道最窄处，沿走线的垂直方向量两侧障碍物之间的净宽。逐段计算所需宽度：两侧净距加上各条线的宽度及线间净距。经过栅接触和换层处时，按包含金属包围的实际轮廓重算。两侧障碍不同，所需净距也可能不同。
+Measure the clear width across the route at each bottleneck. Add both side clearances, all wire widths and the gaps between wires. Recompute locally at gate contacts and layer changes using the actual metal enclosures. The two sides may require different clearances.
 
-以一款两级放大器为例，栅线宽 0.40 µm，两侧各需 0.23 µm，合计 0.86 µm。原通道只有 0.79 µm，16 个栅端无法按原方案引出。将整行器件、两端假管和隔离条一起下移 0.07 µm 后，两条通道的净宽分别为 0.90 和 0.86 µm，较窄的一条刚好够用。
+For a single gate bus of local width `w` in a gap `g` with required clearances `s_left` and `s_right`, the shortfall is `max(0, w + s_left + s_right − g)`. Use the width including contact or via support at the limiting section. If the channel can be widened by shifting a row, round the required shift up to the placement grid and include its end dummies and isolation strip.
 
-移动整行时，两侧通道一宽一窄。若另一侧余量不足，比较翻转接出方向、调整行序和重新折叠。每次都要复查两侧端口，不以通道平均宽度判定可布线。
+A row shift widens one channel and narrows the other. If the opposite side lacks margin, compare reversing the access direction, reordering rows or refolding devices. Recheck both sides, not the average width.
 
-## 方案比较
+## Compare alternatives
 
-保留原排布作对照。允许改变并联数或栅指数量时，逐管核对总宽、沟道长度、型号、偏置和匹配比例。排除违反硬约束的方案，再比较整块面积、有效区、空白用途、最长关键线和预计过孔数。
+Keep a baseline. For permitted changes to parallel units or fingers, verify total width, channel length, model, bias and matching ratios per device. Reject hard violations before comparing footprint, useful area, reserved space, longest critical route and expected via count.
 
-列出各组成员、位置、朝向、保护环范围、端口出口及通道剩余容量。位置改变后重新计算。缺少实测图形时只给相对位置和估计。未布线的网络标明“仅逻辑连接，物理未连接”；已局部接通的，指出缺失的线段或过孔。
+Report group members, coordinates, orientations, ring extents, exits and remaining channel capacity. Recalculate after moving anything. Without measured geometry, give relative positions and estimates only. Mark unrouted nets as “logical only, physically unconnected.” For partial routes identify the missing segments or vias.

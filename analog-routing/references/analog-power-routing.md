@@ -1,25 +1,25 @@
-# 电源与回流
+# Power and return paths
 
-按电源域分别列出供电端、工作电流、回流端和各行实际接点。供电线和地线各自统计。被拆成几段但已连续的同行金属算一行；坐标相同、中间断开的线段不能合并计数。
+For each domain, identify the supply input, operating current, return terminal and physical taps on each row. Count supply and ground rows separately. A continuous row split into several drawing objects counts once. Collinear segments separated by a gap are not one conductor.
 
-## 选择供电方式
+## Choose a topology
 
-- **局部直连**：各行电源线都能与目标电源带形成足够大的重叠区时，可在重叠区内逐层接通。若某行够不到电源带，先比较移动该行出口和调整电源带的位置。
-- **分布式网格**：多行阵列不能从边缘直接接入，或单一路径压降过大时，比较多列纵向干线和多条横向电源带。逐行检查接入点，避免只在一侧馈电，远端仍由窄线承担大部分电流。
+- **Local connection:** If every row feed overlaps its target rail sufficiently, connect through the intervening layers within that overlap. If a row falls short, compare moving its exit with repositioning the rail.
+- **Distributed grid:** For rows beyond direct reach or excessive drop on a single path, compare multiple vertical straps and horizontal rails. Check each row for one-sided feeds that leave a narrow wire carrying most of the remote load.
 
-项目已指定供电结构时，先检查该结构的可行性。行数可以帮助选择方案，但不能代替电流和压降计算。
+Check any required project topology first. Row count helps screen options but cannot replace current and voltage-drop analysis.
 
-## 检查整段重叠区
+## Inspect the entire overlap
 
-以 M2 行线接到 M4 电源带为例，M3 只在重叠区内作过渡。层号仅用于说明。
+For a lower feed and an upper rail separated by a transition layer, check the full overlap. For a larger stack, repeat the clearance and via checks on each intervening layer.
 
-1. 用实际 M2 与 M4 轮廓求交集。不能只看已有的 M3，否则没有放过渡金属的区域会被漏掉。
-2. 将异网 M3 金属、孔的 M3 包围及其他障碍按相应间距向外扩展，从交集中扣除。沿每块连续区域分别检查，记录放不下孔阵列的窄段。
-3. 在允许直叠的区域放置过渡金属。分别求出 M2 到 M3、M3 到 M4 可容纳的孔阵列。两级允许的孔数可能不同。工艺限制直叠时，另查错位接入所需的空间。
-4. 将要求接通的区域与实放过渡金属、各级孔位逐处对照。对网格则逐个核对要求连接的同网交点，避免把供电和地线的交叉误接。
+1. Intersect the lower feed with the upper rail using their actual shapes. Starting with existing transition metal would hide regions where the transition is missing.
+2. On the transition layer, expand other nets' wires, via enclosures and obstacles by their required clearances. Subtract these regions. Inspect each remaining connected window and record slivers too narrow for a legal array.
+3. Place transition metal where direct stacking is allowed. Prefer the tool's default automatic via placement. Generate and check the arrays below and above the transition metal separately. The tiers may fit different cut counts. Where stacking is restricted, check space for staggered vias.
+4. Compare all required regions with the actual transition metal and via sites at each tier. For a grid, verify every required same-net crossing. Never connect a supply to a crossing ground line.
 
-例如，中间一条异网竖线把长条重叠区分成左右两块。若设计要求两块都打满孔，只在左边放置最大阵列，电源可能已导通，右边仍然漏接。局部孔数和整段覆盖要分别检查。
+If a foreign vertical wire divides an overlap into two windows, a maximum array in the left window may establish continuity while leaving the right one empty. When both must be filled, verify local cut count and overall coverage separately.
 
-## 定位电流瓶颈
+## Find current bottlenecks
 
-沿电源入口、支路分流点、负载和回流端检查实际路径，找出共用窄段、孔阵列不足和最远供电点。按最坏工作状态、温度及降额条件复核电流与压降。并联支路电阻不同时不能平均分配电流。缺少负载或工艺限值时，只给出几何结论。
+Trace the path from supply entry through branch points and loads to the return. Identify shared narrow sections, weak via arrays and the most distant loads. Check current and voltage drop under worst-case operating, temperature and derating conditions. Do not split current equally across unequal parallel resistances. Without loads or process limits, report geometry only.

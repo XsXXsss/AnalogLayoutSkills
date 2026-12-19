@@ -1,48 +1,48 @@
 ---
 name: guard-ring
-description: "规划模拟器件的保护环、井和衬底连接。确定共环条件、器件到环的净距，检查 MPP 保护环、接触条和井填充。"
+description: "Plan analog guard rings, well and substrate contacts. Check isolation domains, ring sharing, MPP templates, tap bars, clearance and well fill."
 ---
 
-# 保护环与衬底连接
+# Guard rings and substrate connections
 
-保护环的几何闭合和偏置连通需分别检查。金属闭合时，下方仍可能缺少接触孔。即使环内各层完整，也需确认从接触区到目标电源引脚存在连续的导电路径。
+Check ring closure and bias connectivity separately. A closed metal loop can hide missing contacts. Even a complete ring stack needs a continuous path from the contact region to the intended supply pin.
 
-## 共环与隔离条件
+## Decide which devices may share a ring
 
-按原理图确认各组器件的体端（B）电位，核对工作电压、独立体偏置、深井、噪声隔离和防闩锁要求。不能仅凭 NMOS 类型将体端接地，也不能默认体端、源极和屏蔽线同网。
+Confirm body potential from the schematic. Check operating voltage, independent body bias, deep wells, noise isolation and latch-up requirements. Do not ground a body merely because a device is NMOS. Do not assume that body, source and shield share a net.
 
-- 独立的精密匹配组优先各用一个完整的环。直接控制该组的关断管，只有在体偏置和隔离要求相同时才考虑共环。
-- 体电位或隔离要求不同的器件应分开。体端与源极仅在原理图确认同电位、且工艺允许时共用低阻回流线。
-- 器件缺少显式体端金属引脚时，仍需核对井和衬底接触。双极管自带的基极环或集电极环不能证明衬底隔离。双环、深井和绝缘体上硅（SOI）结构按目标工艺处理。
+- Give independent precision groups separate complete rings by default. A shutdown device directly controlling the group may share its ring only with compatible body bias and isolation.
+- Separate devices with different body potentials or isolation requirements. Share a low-resistance body and source return only when the schematic and process permit it.
+- Check well and substrate taps even if the device has no explicit metal body pin. A native BJT base or collector ring does not prove substrate isolation. Follow target process rules for double rings, deep wells and silicon-on-insulator structures.
 
-双极管共用集电极接触的前提是集电极同网、井和偏置兼容，且工艺允许相邻接触区合并。保留每颗器件原有的环，检查接缝处的重复孔及基极、发射极的隔离。缺少工艺依据时，保留各自的接触，用外部金属连接。
+Only consider sharing collector contacts for BJTs on the same collector net with compatible wells and biases, where the process permits merging those regions. Preserve each device's native rings. Inspect seams for duplicate cuts and verify base and emitter isolation. Without process support, retain separate contacts and connect them externally.
 
-## 环的位置与占地
+## Set ring location and size
 
-用当前工艺的多部件路径（MPP）模板生成一段保护环，实测扩散、注入、井和金属相对中心线的宽度及偏移。各层可能不对称，不能统一按半个环宽计算。
+Evaluate a representative section of the current process's multipart path (MPP) template. Measure diffusion, implant, well and metal widths and offsets relative to the centerline. Asymmetric layers cannot all be approximated by half the ring width.
 
-将栅引线、局部金属和过孔包围计入被保护区域。分别从四边对应图形的外缘起算：
+Include gate escapes, local wiring and via enclosures in the protected region. For each side, measure from the outer edge of the corresponding protected shape:
 
-`环中心线所需退距 = 该层要求的净距 + 环内边到中心线的实际偏移`
+`required centerline setback = required layer clearance + distance from the ring's inner edge to its centerline`
 
-每一边取各层要求的最大退距，再根据环的实际外边确定占地。井填充应连续覆盖目标区域，并与其他井域保持间距。注入层按实际制造要求填充，不直接铺满器件外框。
+Use the largest required setback on each side. Determine the footprint from the actual outer edges. Maintain continuous well coverage and spacing to other domains. Apply implants as required, not over the whole device bounding box by default.
 
-## 共井和补井
+## Complete a shared well
 
-两组器件即使都接同一电源，也可能需要独立的隔离井。先核对共井范围、井层、体偏置和完整的接触环。遇到归属不明的井或无关有源区时，先查清边界，不能直接合并。
+Two groups on the same supply can require isolated wells. Check the intended sharing boundary, well layer, body bias and complete tap ring. Resolve unassigned wells or unrelated active regions before merging.
 
-器件有源区与井接触区可能适用不同的包围规则。分别按各自规则扩展，合并成所需的井区，按工艺要求补足同一井内的连续区域。再扣除同一隔离域内已有的合格井图形，只补缺少的部分。复查合并后的井边、凹口、最小宽度和到域外器件的净距。
+Device active and tap active can require different well enclosures. Expand each by its own rule, combine the required regions and complete any required continuous well. Subtract compliant existing well shapes belonging to this domain. Add only the missing material. Recheck edges, notches, minimum width and clearance to neighboring devices.
 
-## 行间接触条
+## Place taps between rows
 
-测量最远器件到有效井接触或衬底接触（tap）的距离，与工艺上限比较。同一偏置域内可采用外环加行间接触条。接触条与栅极走线冲突时，调整行距或分组，保留必要的接触。
+Measure the distance from the most remote device to a valid well or substrate tap using the process rule. A common bias domain may use an outer ring and internal tap bars. If taps block gate access, change row spacing or grouping without removing required taps.
 
-检查接触条两端及环的四角。首末接触孔的退距从有源区端头量起，不从外伸的井边量起。按实际阵列规模复核孔距。工艺要求有源区边对边拼接时，接缝不能留空或重叠。金属和注入层可因包围要求延伸到有源区以外。环与接触条分别生成的孔排，在接缝处要合在一起检查重复孔、最近孔距和最大无接触区。
+Inspect both ends of each bar and all ring corners. Measure end-cut setbacks from active ends, not from extended well edges. Recheck spacing for the actual array size. If active must abut edge to edge, leave neither gaps nor overlap. Metal and implants may extend beyond active for enclosure. Check the combined ring and bar cut patterns for duplicates, minimum separation and the longest gap without a contact.
 
-## 检查结果
+## Report
 
-逐层核查扩散、井、注入和金属，区分实心井填充与环。沿实际接触路径检查每一级的孔距、双面包围、最窄金属、电流能力和异网间距。工艺要求的局部互连层不能省略；允许直达第一层金属时无需增加中间层。
+Inspect diffusion, wells, implants and metal separately. Distinguish a solid well fill from a ring. Trace every required contact level, checking cut spacing, both enclosures, the narrowest metal, current capacity and foreign-net spacing. Include required local interconnect; do not invent extra layers where direct access is allowed.
 
-记录模板版本、偏置网、四边最小净距、限制层、最远接触距离及缺孔或断口的位置。分别报告环闭合、偏置连通、衬底隔离和闩锁验证结果。
+Record template revision, bias net, minimum clearance on each side, limiting layer, farthest tap distance and locations of missing cuts or breaks. Report ring closure, bias continuity, substrate isolation and latch-up checks separately.
 
-缺失的工艺参数不能按零处理。缺少模板时优先查找工艺支持的替代结构。自行派生模板须经明确许可，仅在隔离副本中试验，记录差异并保留原工艺，结果标为工程验证。
+Missing process values are not zero. Look for a supported alternative to a missing template. Derive a template only with explicit permission, in an isolated copy. Document the changes, preserve the original process and label the result as an engineering experiment.

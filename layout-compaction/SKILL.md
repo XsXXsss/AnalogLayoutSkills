@@ -1,51 +1,51 @@
 ---
 name: layout-compaction
-description: "识别限制版图尺寸的器件和走线，分析可压缩的间距与留白，比较平移、重排和调整栅指数量前后的面积及利用率。"
+description: "Find the devices and routes limiting layout size. Compare area and utilization after shifts, rearrangement or changes to finger count while preserving electrical and matching constraints."
 ---
 
-# 版图面积优化与利用率
+# Layout compaction and area utilization
 
-版图宽度由最左侧和最右侧的实际图形决定。要从右侧缩小宽度，所有延伸到原右边界的图形都需向内收回。若底排器件或电源带仍在原位置，仅将上方模块左移不会缩小整体宽度。
+The leftmost and rightmost physical shapes set the width. To shrink a layout from the right, bring every shape on the old right edge inward. Moving only the upper groups does not reduce width if the bottom row or a supply rail still sets that edge.
 
-## 可移动距离
+## Find the available movement
 
-仅要求分析时不修改版图。先确认允许移动的器件、引脚、电源和保护环，以及必须保留的匹配、隔离、工艺和工作条件。仅凭截图可标出待测位置，不能确定实际距离或物理连通性。
+For analysis-only requests, leave the layout unchanged. Identify which devices, pins, rails and rings may move. Preserve matching, isolation, process and operating requirements. A screenshot can suggest areas to measure but cannot establish distances or physical connectivity.
 
-1. 展开各层实例和阵列，找出决定四条边界的器件、井、保护环、线端、过孔包围和引脚。分别核对底层外框和全部图层的最终外框。
-2. 标出跨接线、孔、回流路径和隔热、隔噪所需的空间。对沿移动方向相对的两条边，`最大靠近距离 = 实际净距 − 规则要求的净距`。负值表示现有间距已不足。
-3. 核对各层间距、跨层规则和端口接线空间。取最小允许移动距离，向下对齐到合法格点。移动路径上有障碍或需要重布线时，不能只检查终点。
-4. 比较整组平移、调整行列和朝向、保持总宽的合法折叠方案。器件变更后重新生成图形，复查端口、过孔、井和保护环。沿改动的走线检查两端，包含留在原位的接点，并复核间距和匹配。
+1. Expand instances and arrays. Identify the devices, wells, rings, line ends, via enclosures and pins that set each boundary. Compare the lower-layer footprint with the all-layer boundary.
+2. Reserve room for crossing wires, vias, return paths, heat sources and noise isolation. For opposed edges along the movement axis, `available movement = measured gap − required clearance`. A negative result means the gap is already insufficient.
+3. Check all relevant same-layer and cross-layer rules and terminal access. Take the smallest allowed displacement and round down to a legal grid step. Consider intervening obstacles and rerouting needs, not just the final position.
+4. Compare whole-group shifts, changes in row count or orientation and permitted refolding at constant total width. Regenerate device geometry after changes. Recheck terminals, vias, wells and rings. Follow modified routes to both ends, including stationary taps, and recheck spacing and matching.
 
-## 面积与利用率
+## Measure area and utilization
 
-- `面积缩减率 = (原面积 − 新面积) / 原面积 × 100%`。两版使用相同的边界定义和单位。
-- `利用率 = 栅制造层与有源层的并集面积 / 版图外框面积`。按目标工艺映射层名，计入旋转、镜像、阵列间距和线端，扣除环内空洞。重叠区域只计一次，不用器件外框替代实际图形。
+- `area reduction = (original area − new area) / original area × 100%`. Use the same boundary definition and units for both versions.
+- `utilization = area of the union of gate and active masks / layout bounding-box area`. Map process layers by function. Include rotations, reflections, array spacing and wire ends. Subtract holes in rings. Count overlaps once and use actual shapes rather than device bounding boxes.
 
-注明保护环、假管（dummy）和无源器件是否计入及各自占比。外框面积须大于零，利用率不能超过 100%。工艺缺少对应层时另列指标。只有外框数据时只比较面积。
+State whether rings, dummies and passives are included and report their contributions. The denominator must be positive and utilization must not exceed 100%. If a process lacks corresponding layers, name a separate metric. With bounds alone, compare only area.
 
-先排除违反硬约束的方案，再比较面积、剩余留白的用途、走线数量、关键路径和寄生代价。区分实测、估计和未验证项。外框不变时，增加填充并未节省面积。
+Reject hard violations first. Compare footprint, purpose of remaining gaps, routing shapes, critical paths and parasitic costs. Distinguish measurements from estimates and unverified items.
 
-## 利用率提高但面积不变的情况
+## More coverage without a smaller footprint
 
-在一组带隙基准候选中，调整器件位置并在负载阵列两侧对称补入假管后，栅与有源区的并集面积增加了 253.452 µm²，利用率从 50.70% 升到 52.58%。两版外框均为 13473.888 µm²，面积缩减率是 0%。
+In one bandgap comparison, moving devices and adding symmetric load-array dummies increased the gate and active union by 253.452 µm². Utilization rose from 50.70% to 52.58%, but both footprints were 13473.888 µm². Area reduction was 0%.
 
-反过来，若工艺允许两颗器件共用一部分接触区，重叠材料只计一次。即使局部排得更紧，外框不变时利用率仍可能下降。分别报告局部节省的宽度、整块外框的变化和工作器件数量，不要把补形当作面积收益。
+Conversely, permitted contact sharing can reduce the union area while leaving the outer boundary unchanged. Report local width saved, total footprint change and working device count separately. Added fill does not count as compaction.
 
-## 带隙基准版图实例
+## Bandgap example with a smaller footprint
 
-另一款带隙基准的原版上排两块井相距 13.36 µm，中排电阻与放大器的保护环相距 17.80 µm。右上负载和右侧差分对左移后，底部四排 MOS 及电源带仍决定总宽，面积不变。
+In a separate comparison, the two upper wells were 13.36 µm apart. The middle-row gap between the resistor and amplifier rings was 17.80 µm. Moving the upper-right load and right-hand differential pair left did not shrink the footprint because four bottom MOS rows and the rails still set the width.
 
-底部每排有九颗工作管，两端各有一颗四指 dummy，均用于边缘匹配。删除一列可节省 10.86 µm，但会破坏两端环境的一致性。
+Each bottom row held nine working devices and a four-finger dummy at each end. Removing one dummy column would save 10.86 µm but leave unequal edge environments.
 
-试验版保留全部八颗 dummy，每颗由四指改为两指，沟道长度和单指宽度不变。重新生成后，单颗宽度从 10.94 µm 减至 5.86 µm，两端各缩短 5.08 µm。
+The trial kept all eight dummies, changing each from four fingers to two at the same length and finger width. Each dummy shrank from 10.94 µm to 5.86 µm, saving 5.08 µm per end.
 
-复核有源区间距后，将上方两组连同井和保护环左移 10.16 µm，缩短电源带和差分横线，移开与输出冲突的地线。启动电路复用负载的同网电源竖线。三组右边界对齐至 110.70 µm，顶部井间距为 3.20 µm，启动管上方仍有跨接与回流空间。
+After checking active spacing, the two upper groups moved left by 10.16 µm with their wells and rings. The rails and differential buses were shortened. A ground line moved clear of the output. The startup circuit reused the load's supply trunk. Three right edges aligned at 110.70 µm, the upper well gap was 3.20 µm and the startup group retained space for crossings and return paths.
 
-| 实测值 | 原版 | 试验版 |
+| Measured quantity | Original | Trial |
 | --- | ---: | ---: |
-| 外框（µm） | 120.86 × 95.79 | 110.70 × 95.79 |
-| 面积（µm²） | 11577.1794 | 10603.9530 |
-| 栅与有源区并集面积（µm²） | 7068.3976 | 6858.1976 |
-| 利用率 | 61.05% | 64.68% |
+| Bounding box (µm) | 120.86 × 95.79 | 110.70 × 95.79 |
+| Area (µm²) | 11577.1794 | 10603.9530 |
+| Gate and active union (µm²) | 7068.3976 | 6858.1976 |
+| Utilization | 61.05% | 64.68% |
 
-试验版面积缩小 8.41%。按原始面积计算，利用率提高约 3.62 个百分点。工作管数量不变，但 dummy 减指后仍需复核边缘应力、偏置镜误差、寄生和温漂。要求 dummy 同规格的项目不能直接采用该方案。
+Area fell by 8.41%. Using unrounded areas, utilization increased by about 3.62 percentage points. The working device count was unchanged. Recheck edge stress, mirror error, parasitics and drift before accepting smaller dummies. This option is unsuitable where identical dummies are mandatory.

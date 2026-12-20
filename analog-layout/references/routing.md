@@ -24,7 +24,7 @@ Where equal metal coverage is required, derive a common span from the terminals 
 
 ## Set widths, clearances and endpoints
 
-Take the largest width required by process minima, via enclosure, current, matching and signal constraints. Round up to a legal width. Follow process direction, grid, spacing and contact rules. For layer changes, prefer the tool's default automatic via placement in the intended same-net overlap. Check both generated enclosures and the full region for maximum legal fill.
+For the initial width, take the largest value required by process minima, via enclosure, current, matching and signal constraints. Round up to a legal width. Follow process direction, grid, spacing and contact rules. For layer changes, prefer the tool's default automatic via placement in the intended same-net overlap. Check [wire-to-via width matching](via-design.md) on each layer separately from cut enclosure and maximum legal fill. In a [hierarchical design](topics/hierarchical-vias.md), resolve the port and owning cell before placement.
 
 Use continuous paths for constant-width wiring and avoid acute angles. Derive endpoints from actual end extensions, outermost terminals, branches and via enclosures, including planned vias. Remove unused stubs. Prefer the lowest legal metal for local connections.
 

@@ -15,7 +15,7 @@ Confirm device counts, body bias, matching and isolation for each group. Place t
 
 For a 1:8 effective emitter-area ratio using identical units, try one BJT at the center and eight around it. Check heat sources, base and collector connections, resistor ratios and tap order. Compare separate devices with shared collector contacts using the horizontal and vertical checks in [BJT arrays](topics/bjt-array.md).
 
-Keep units of each ordinary mirror branch together unless gradient or precision requirements justify interleaving. Place matching dummies at row ends and rotate them with the array. Track dummies used only to complete a shape separately. Reserve safe bias connections for both kinds.
+Keep units of each ordinary mirror branch together unless gradient or precision requirements justify interleaving. Use [small MOS end dummies](device-matching.md) only where needed. For poly resistors, try [short end strips](topics/resistor-array.md). Rotate the edge roles with the array. Track dummies used only to complete a shape separately. Reserve safe bias connections for both kinds.
 
 When complementary groups share a channel, consider facing gates and drains inward and sources toward their supplies. Verify the actual transformed terminals. Do not swap source and drain. Adjust row order or access direction if a cascode blocks an exit. Keep unrelated precision groups in separate rings.
 
@@ -32,6 +32,16 @@ Measure each edge relative to its own placement origin. Evaluate all relevant la
 - Merge like implants or equal-bias wells only when process and isolation rules permit. Implant merging does not authorize shared active.
 - Allow room for gate contacts, source/drain escapes, both via enclosures and body taps. Do not accidentally join gates across rows.
 - Include the widest ring material and any well or implant fill. Check corners, diagonal edges, line ends, wide wires, long parallel runs and mask coloring separately.
+
+## Check shared and aligned devices layer by layer
+
+Before accepting a placement and after reading it back, expand each affected occurrence through all child cells, evaluated devices and via masters. Apply array offsets, mirrors and rotations on the manufacturing grid. Inspect actual polygons at every horizontal and vertical seam, end and four-way corner. Matching outlines or a continuous net do not prove alignment.
+
+- **Shared or aligned:** Identify the intended edges and allowed sharing for each layer. Measure both edge offsets and overlap along the seam. Full coincidence requires matching outlines in the shared region; a partial overlap is not alignment.
+- **Separate:** Measure the nearest edge gap against the applicable rule, including ends, corners, wells, implants, gates, isolation and device recognition layers. Check unrelated terminals even when the adjacent material may merge.
+- **Contact stack:** Check active (OD), every contact cut (CT), first metal (M1) and any higher connections independently. Compare cut size, row and column positions, pitch, spacing and enclosure on both sides. Identify duplicate cuts before unioning shapes. Accept coincident cuts only if the process explicitly allows them and the resulting mask is verified. Reject partially overlapping cuts.
+
+Record each instance pair, layer, intended relationship, measured offset or gap, rule and worst location. Recheck after changing pitch, orientation or parameters. If geometry or rules are unavailable, leave the seam unverified.
 
 ## Size routing channels
 

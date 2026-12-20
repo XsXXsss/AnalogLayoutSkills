@@ -20,6 +20,16 @@ State whether rings, dummies and passives are included and report their contribu
 
 Reject hard violations first. Compare footprint, purpose of remaining gaps, routing shapes, critical paths and parasitic costs. Distinguish measurements from estimates and unverified items.
 
+## Choose between legal layouts
+
+Compare the same circuit, rules, required structures, interfaces and stage of completion. Follow the user's explicit constraints. A width limit, isolation requirement, matching tolerance, current budget or mandatory utilization floor is a pass/fail condition. Keep unverified candidates separate.
+
+1. **Minimize the area of the complete layout.** Compare width × height on the physical grid, before rounding for display. A smaller block wins even if its utilization is lower, provided it still meets all limits. Moving a group inside the same outline is not an area reduction.
+2. **At equal area, prefer higher useful utilization.** Use the same mask definitions. Explain changes from sharing, boundary devices or fill. Do not reward extra material with no electrical or manufacturing purpose. If the required structure has changed, compare against another candidate meeting that requirement.
+3. **Break remaining ties by routing quality.** Compare the worst critical branch, then routed shapes, layer changes and length. Keep mandatory shielding and redundant cuts. Do not combine these in a weighted score that allows a larger block to win on density.
+
+Illustration: with a required floor of 60%, a 96-area-unit block at 64% beats a 100-unit block at 72%. At equal area and comparable structure, 72% wins. A 95-unit block at 59% is ineligible. These numbers are examples, not default rules.
+
 ## More coverage without a smaller footprint
 
 In one bandgap comparison, moving devices and adding symmetric load-array dummies increased the gate and active union by 253.452 µm². Utilization rose from 50.70% to 52.58%, but both footprints were 13473.888 µm². Area reduction was 0%.

@@ -15,7 +15,11 @@ If each gate taps the track nearest its row, the tracks exchange positions at th
 
 Check the complete entry, crossing and exit for both routes. Cross the two nets on distinct conductive layers. Place vias only where each net changes layers. At the second exchange, consider reversing the layer assignments to balance lengths and via counts. Allow room for source/drain access and substrate taps. A crossover that fits an empty channel may not fit between devices.
 
+If the gate bridges occupy the symmetry axis, try keeping each local bend on one allowed metal and passing the other net straight across it on a different layer. Alternate the inner and outer connections between facing pairs. Do not join the two inputs at the crossing. Check the extra parallel coupling and compare via counts and lengths per layer.
+
 ## Connect drains and the common tail
+
+Prefer feeding the common tail on the pair's symmetry axis. Compare left and right source-to-tap distances row by row. If the current-source array has another axis, consider shifting between the arrays so each has a centered feed.
 
 Try routing both drains toward one side and the tail toward the other. Connect every finger in each row. Compare resistance from each side's sources to the common node. Check any narrow section carrying the combined current. Trace every drain through its branch, trunk and final connection to the correct output pin.
 

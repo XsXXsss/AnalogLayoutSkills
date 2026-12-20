@@ -2,6 +2,8 @@
 
 Locate the child's formal terminal and physical pin by instance path. Confirm the parent net mapping. For repeated cells, apply each instance's rotations, reflections, translations and array offsets, not just those of the first occurrence.
 
+For a layer change, follow [hierarchical via placement](hierarchical-vias.md) before choosing where to write the via.
+
 ## Check the contact region
 
 Where pin markers are separate from manufacturing metal, transform the real pin and conductors into parent coordinates. Any specified access window must lie within the designated pin. Use the applicable layer and purpose mapping to find the common area at the interface:

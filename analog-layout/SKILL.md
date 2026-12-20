@@ -22,7 +22,7 @@ For a circuit-level decision, open the matching guide. For a known symptom go st
 | Circuit and design decisions | Case or source |
 | --- | --- |
 | [Bandgap references](circuits/bandgap.md) | [Shared collectors and short via ends](cases/bandgap.md) |
-| [Differential pairs](circuits/differential-pair.md) | [Slot width, gate spacing and open ring bars](cases/differential-pair.md) |
+| [Differential pairs](circuits/differential-pair.md) | [Shared drains, slot width, gate spacing and open ring bars](cases/differential-pair.md) |
 | [Current mirrors and bias](circuits/current-mirror.md) | [Splitting high-ratio outputs](cases/current-mirror.md) |
 | [Operational transconductance amplifiers (OTA)](circuits/ota.md) | [Missing body pickups and misleading density](cases/ota.md) |
 | [Two-stage and compensated amplifiers](circuits/opamp.md) | [Drain shorts and stacked via counts](cases/opamp.md) |
@@ -39,7 +39,7 @@ Read the guide for the decision at hand. Add other guides only when the task spa
 | Decision | Guide | Specific structures |
 | --- | --- | --- |
 | Identify critical nets, device counts and electrical constraints | [Circuit analysis](references/circuit-understanding.md) | |
-| Place groups and reserve terminal access | [Floorplanning](references/floorplan.md) | [BJT arrays](references/topics/bjt-array.md) |
+| Place groups and reserve terminal access | [Floorplanning](references/floorplan.md) | [MOS drain sharing](references/topics/mos-drain-sharing.md), [BJT arrays](references/topics/bjt-array.md) |
 | Choose unit patterns, check centroids and edge conditions | [Device matching](references/device-matching.md) | [Current mirrors](references/topics/current-mirror-array.md), [resistor arrays](references/topics/resistor-array.md) |
 | Define isolation, wells, taps and ring clearances | [Guard rings](references/guard-ring.md) | |
 | Connect terminals, plan shielding and compare routes | [Routing](references/routing.md) | [Differential pairs](references/topics/differential-pair-routing.md), [multi-terminal nets](references/topics/multi-terminal-routing.md), [power and returns](references/topics/analog-power-routing.md) |

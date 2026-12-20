@@ -29,7 +29,7 @@ For a horizontal pair of rectangles with overlapping vertical projections that m
 
 Measure each edge relative to its own placement origin. Evaluate all relevant layers, including wires and via enclosures. Round the largest requirement up to the next legal grid point. Report the limiting layer, measured clearance and rule minimum.
 
-- Merge like implants or equal-bias wells only when process and isolation rules permit. Implant merging does not authorize shared active.
+- Merge like implants or equal-bias wells only when process and isolation rules permit. Implant merging does not authorize shared active. For facing drains on the same net, compare [MOS drain sharing](topics/mos-drain-sharing.md) with separate placement.
 - Allow room for gate contacts, source/drain escapes, both via enclosures and body taps. Do not accidentally join gates across rows.
 - Include the widest ring material and any well or implant fill. Check corners, diagonal edges, line ends, wide wires, long parallel runs and mask coloring separately.
 

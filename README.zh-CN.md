@@ -25,7 +25,7 @@ $skill-installer 请从 https://github.com/XsXXsss/AnalogLayoutSkills 安装 ana
 | 电路与设计要点 | 案例或依据 |
 | --- | --- |
 | [带隙基准](docs/zh-CN/circuits/bandgap.md) | [共 C 极、过孔端头未收齐](docs/zh-CN/cases/bandgap.md) |
-| [差分对](docs/zh-CN/circuits/differential-pair.md) | [槽宽、栅接触间距、衬底横条断口](docs/zh-CN/cases/differential-pair.md) |
+| [差分对](docs/zh-CN/circuits/differential-pair.md) | [双指 MOS 共漏、槽宽、栅接触间距、衬底横条断口](docs/zh-CN/cases/differential-pair.md) |
 | [电流镜与偏置](docs/zh-CN/circuits/current-mirror.md) | [大比例输出的分行与汇线](docs/zh-CN/cases/current-mirror.md) |
 | [跨导放大器（OTA）](docs/zh-CN/circuits/ota.md) | [体端遗漏、边界器件对利用率的影响](docs/zh-CN/cases/ota.md) |
 | [两级运放与补偿网络](docs/zh-CN/circuits/opamp.md) | [漏极误并风险、叠孔漏计](docs/zh-CN/cases/opamp.md) |
@@ -40,7 +40,7 @@ $skill-installer 请从 https://github.com/XsXXsss/AnalogLayoutSkills 安装 ana
 | 模块 | 用途 |
 | --- | --- |
 | [电路分析](docs/zh-CN/circuit-understanding.md) | 读网表，核对器件尺寸、镜像比例和关键网络。 |
-| [布局规划](docs/zh-CN/analog-floorplan.md) | 规划器件位置、朝向、间距和[双极管阵列](docs/zh-CN/bjt-array.md)。 |
+| [布局规划](docs/zh-CN/analog-floorplan.md) | 规划器件位置、朝向、间距、[MOS 共漏](docs/zh-CN/mos-drain-sharing.md)和[双极管阵列](docs/zh-CN/bjt-array.md)。 |
 | [器件匹配](docs/zh-CN/device-matching.md) | 检查差分对、[电流镜阵列](docs/zh-CN/current-mirror-array.md)和[电阻阵列](docs/zh-CN/resistor-array.md)的匹配。 |
 | [保护环](docs/zh-CN/guard-ring.md) | 规划保护环，检查共井条件和衬底连接。 |
 | [布线](docs/zh-CN/analog-routing.md) | 规划[差分布线](docs/zh-CN/differential-pair-routing.md)、[多端汇线](docs/zh-CN/multi-terminal-routing.md)、屏蔽及[电源与回流](docs/zh-CN/analog-power-routing.md)。 |

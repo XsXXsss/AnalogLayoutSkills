@@ -25,7 +25,7 @@ Meet hard requirements first. **Minimize the whole footprint before comparing us
 | Circuit and design decisions | Case or source |
 | --- | --- |
 | [Bandgap references](analog-layout/circuits/bandgap.md) | [Shared collectors and short via ends](analog-layout/cases/bandgap.md) |
-| [Differential pairs](analog-layout/circuits/differential-pair.md) | [Slot width, gate spacing and open ring bars](analog-layout/cases/differential-pair.md) |
+| [Differential pairs](analog-layout/circuits/differential-pair.md) | [Shared drains, slot width, gate spacing and open ring bars](analog-layout/cases/differential-pair.md) |
 | [Current mirrors and bias](analog-layout/circuits/current-mirror.md) | [Splitting high-ratio outputs](analog-layout/cases/current-mirror.md) |
 | [Operational transconductance amplifiers (OTA)](analog-layout/circuits/ota.md) | [Missing body pickups and misleading density](analog-layout/cases/ota.md) |
 | [Two-stage and compensated amplifiers](analog-layout/circuits/opamp.md) | [Drain shorts and stacked via counts](analog-layout/cases/opamp.md) |
@@ -40,7 +40,7 @@ Meet hard requirements first. **Minimize the whole footprint before comparing us
 | Guide | When to use it |
 | --- | --- |
 | [Circuit analysis](analog-layout/references/circuit-understanding.md) | Read a schematic or netlist, check device dimensions and identify critical nets. |
-| [Floorplanning](analog-layout/references/floorplan.md) | Plan placement, spacing, routing channels and [BJT arrays](analog-layout/references/topics/bjt-array.md). |
+| [Floorplanning](analog-layout/references/floorplan.md) | Plan placement, spacing, routing channels, [MOS drain sharing](analog-layout/references/topics/mos-drain-sharing.md) and [BJT arrays](analog-layout/references/topics/bjt-array.md). |
 | [Device matching](analog-layout/references/device-matching.md) | Check matching in differential pairs, [current mirrors](analog-layout/references/topics/current-mirror-array.md) and [resistor arrays](analog-layout/references/topics/resistor-array.md). |
 | [Guard rings](analog-layout/references/guard-ring.md) | Plan guard rings, shared wells and substrate contacts. |
 | [Routing](analog-layout/references/routing.md) | Route [differential pairs](analog-layout/references/topics/differential-pair-routing.md), [multi-terminal nets](analog-layout/references/topics/multi-terminal-routing.md), shields and [power and return paths](analog-layout/references/topics/analog-power-routing.md). |
